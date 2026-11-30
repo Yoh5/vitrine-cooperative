@@ -1,0 +1,27 @@
+---
+import Site from '../../layouts/Site.astro';
+import { LANGS, type Lang } from '../../i18n';
+import { contenu } from '../../contenu';
+import credits from '../../credits.json';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const c = contenu[lang];
+const L = c.libelles;
+type C = { titre: string; auteur: string; licence: string; url_licence: string; source: string };
+---
+<Site lang={lang} page="credits" titre={`${L.credits} · ${c.nom}`} description={L.creditsIntro}>
+  <h1>{L.credits}</h1>
+  <p class="intro">{L.creditsIntro}</p>
+  <ul class="credits">
+    {Object.entries(credits as Record<string, C>).map(([cle, x]) => (
+      <li>
+        <img src={`/photos/${cle}-800.jpg`} alt="" loading="lazy" width="160" height="110" />
+        <p><strong>{L.photos[cle as keyof typeof L.photos]}</strong></p>
+        <p dir="ltr">« {x.titre} » — {x.auteur}</p>
+        <p>{L.licence} : <a href={x.url_licence || x.source} dir="ltr">{x.licence}</a>{x.licence.startsWith('CC BY') && <> · {L.modifiee}</>}</p>
+        <p>{L.source} : <a href={x.source} dir="ltr">Wikimedia Commons</a></p>
+      </li>
+    ))}
+  </ul>
+  <p dir="ltr">Readex Pro — SIL Open Font License 1.1 (<a href="/polices/OFL-readex-pro.txt">OFL</a>).</p>
+</Site>

@@ -1,0 +1,49 @@
+---
+/** Le bulletin d'analyse d'un lot : chaque valeur à côté de son seuil, la jauge dit la marge. Seule couleur vive : la preuve. */
+import { contenu } from '../contenu';
+import { HUILES, type Lot } from '../donnees';
+import { date, nombre } from '../format';
+import { url, type Lang } from '../i18n';
+import { adresseQr, qrSvg } from '../lib/qr';
+import T from './T.astro';
+interface Props { lot: Lot; lang: Lang; titre?: 'h2' | 'h1'; lien?: boolean }
+const { lot, lang, titre = 'h2', lien = false } = Astro.props;
+const c = contenu[lang];
+const L = c.libelles;
+const h = HUILES.find((x) => x.id === lot.huile)!;
+const vierge = h.categorie === 'vierge';
+const lignes = [
+  { k: L.acidite, v: lot.acidite, d: 2, unite: '%', seuil: vierge ? 2 : 0.8 },
+  { k: L.peroxydes, v: lot.peroxydes, d: 1, unite: 'meq O₂/kg', seuil: 20 },
+  { k: L.k232, v: lot.k232, d: 2, unite: '', seuil: vierge ? 2.6 : 2.5 },
+  { k: L.k270, v: lot.k270, d: 2, unite: '', seuil: vierge ? 0.25 : 0.22 },
+  { k: L.polyphenols, v: lot.polyphenols, d: 0, unite: 'mg/kg', seuil: null },
+];
+const Titre = titre;
+---
+<article class="bulletin" aria-labelledby={`bulletin-${lot.numero}`}>
+  <header class="bulletin-tete">
+    <p class="bulletin-type">{L.bulletin}</p>
+    <Titre id={`bulletin-${lot.numero}`} class="bulletin-lot"><bdi class="preuve">{lot.numero}</bdi></Titre>
+    <p class="bulletin-huile">{c.huiles[h.id].nom} · {L.categorie[h.categorie]}</p>
+    <p class="bulletin-date">{L.trituration} <bdi>{date(lot.trituration, lang)}</bdi> · {c.parcelles[lot.parcelle]}</p>
+  </header>
+  <table class="mesures">
+    <tbody>
+      {lignes.map((m) => (
+        <tr>
+          <th scope="row"><T t={m.k} /></th>
+          <td class="valeur" data-acidite={m.k === L.acidite ? '' : undefined}><bdi class="preuve">{nombre(m.v, lang, m.d)}{m.unite && ` ${m.unite}`}</bdi></td>
+          <td class="jauge" aria-hidden="true">{m.seuil && <span style={`--part:${Math.min(1, m.v / m.seuil)}`}></span>}</td>
+          <td class="seuil">{m.seuil ? <bdi>{L.seuil} ≤ {nombre(m.seuil, lang, m.d === 0 ? 0 : 2)}</bdi> : '—'}</td>
+        </tr>
+      ))}
+    </tbody>
+  </table>
+  <footer class="bulletin-pied">
+    <figure class="qr"><Fragment set:html={qrSvg(adresseQr(lot.numero), `QR ${lot.numero}`)} /></figure>
+    <p class="tampon" aria-hidden="true">{c.titres.qualite}<br /><bdi>{lot.numero}</bdi></p>
+    <p class="note"><T t={c.pages.qualite.note} /></p>
+    {lien && <p><a href={url(lang, `tracabilite/${lot.numero}`)}>{L.voirLot}</a></p>}
+  </footer>
+</article>

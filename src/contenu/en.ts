@@ -32,6 +32,9 @@ export const en: Contenu = {
     fiche: 'Technical sheet (PDF)', voirLot: 'View lot', demander: 'Request a quotation', numeroLot: 'Lot number',
     chercher: 'Find the lot', lotIntrouvable: 'This lot number cannot be found. Check it on the label, or choose from the list.',
     tousLesLots: 'All lots', du: 'from', au: 'to',
+    bulletin: 'Lab report', seuil: 'limit', dernierLot: 'Latest lot', verifierLot: 'Check a lot', illustration: 'illustrative photo',
+    credits: 'Credits', creditsIntro: 'Freely licensed photographs, with their authors. Demonstration: fictitious cooperative.', licence: 'Licence', source: 'Source', modifiee: 'modified (duotone, crop), under the same licence',
+    photos: { recolte: 'Olive picking under an olive tree, nets spread on the ground', oliveraie: 'Olive grove on dry land, hills in the distance', branche: 'Olive branch bearing ripe olives', moulin: 'Freshly harvested olives in a mill hopper' },
     membres: 'members', tonnes: 'tonnes a year', temperature: 'milled below',
   },
   formulaire: {

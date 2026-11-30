@@ -4,7 +4,7 @@ import T from '../../composants/T.astro';
 import { LANGS, url, type Lang } from '../../i18n';
 import { contenu } from '../../contenu';
 import { LOTS } from '../../donnees';
-import { date } from '../../format';
+import { date, nombre } from '../../format';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const c = contenu[lang];
@@ -21,11 +21,11 @@ const L = c.libelles;
     <p class="erreur" role="alert" hidden></p>
   </form>
   <h2>{L.tousLesLots}</h2>
-  <ul class="lots">
-    {LOTS.map((l) => (
-      <li data-lot={l.numero}><a href={url(lang, `tracabilite/${l.numero}`)}><bdi>{l.numero}</bdi></a> — {c.huiles[l.huile].nom}, {L.trituration} <bdi>{date(l.trituration, lang)}</bdi></li>
+  <ol class="lots tableau-departs">
+    {[...LOTS].sort((a, b) => b.trituration.localeCompare(a.trituration)).map((l) => (
+      <li data-lot={l.numero}><a href={url(lang, `tracabilite/${l.numero}`)}><bdi class="preuve numero">{l.numero}</bdi><span class="ligne-huile">{c.huiles[l.huile].nom}</span><span class="date">{L.trituration} <bdi>{date(l.trituration, lang)}</bdi></span><span class="acid"><bdi>{nombre(l.acidite, lang, 2)} %</bdi></span></a></li>
     ))}
-  </ul>
+  </ol>
 </Site>
 <script>
   import { normaliserLot } from '../../donnees';

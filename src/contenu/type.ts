@@ -19,6 +19,9 @@ export type Contenu = {
     parcelle: string; recolte: string; trituration: string; volumeLot: string;
     fiche: string; voirLot: string; demander: string; numeroLot: string; chercher: string;
     lotIntrouvable: string; tousLesLots: string; du: string; au: string;
+    bulletin: string; seuil: string; dernierLot: string; verifierLot: string; illustration: string;
+    credits: string; creditsIntro: string; licence: string; source: string; modifiee: string;
+    photos: Record<'recolte' | 'oliveraie' | 'branche' | 'moulin', string>;
     membres: string; tonnes: string; temperature: string;
   };
   formulaire: {

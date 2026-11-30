@@ -1,0 +1,81 @@
+{
+ "schemaVersion": 2,
+ "generatedAt": "2026-11-30T14:37:18+00:00",
+ "title": "Design System: Coopérative Tazemmourt",
+ "extensions": {
+  "colorMeta": {
+   "preuve": {
+    "role": "primary",
+    "displayName": "Vert preuve",
+    "canonical": "#4A5600",
+    "tonalRamp": [
+     "#ECEFD8",
+     "#E2EA7A",
+     "#4A5600"
+    ]
+   },
+   "encre": {
+    "role": "neutral",
+    "displayName": "Encre",
+    "canonical": "#1C2016"
+   },
+   "papier": {
+    "role": "neutral",
+    "displayName": "Papier de laboratoire",
+    "canonical": "#F3F4EE"
+   }
+  },
+  "shadows": [
+   {
+    "name": "bulletin",
+    "value": "0 1px 0 #C9CCBD, 0 18px 40px -24px rgb(28 32 22 / 0.35)",
+    "purpose": "Pose le bulletin sur le papier."
+   }
+  ],
+  "motion": [],
+  "breakpoints": [
+   {
+    "name": "colonne",
+    "value": "860px"
+   },
+   {
+    "name": "petit",
+    "value": "560px"
+   }
+  ]
+ },
+ "components": [
+  {
+   "name": "Bulletin d'analyse",
+   "kind": "custom",
+   "description": "Valeur, jauge et seuil par mesure ; QR et tampon.",
+   "html": "",
+   "css": ""
+  }
+ ],
+ "narrative": {
+  "northStar": "Le dossier qualité",
+  "overview": "La preuve avant la phrase : un bulletin d'analyse posé sur la page, une seule couleur vive réservée aux preuves.",
+  "keyCharacteristics": [
+   "Une couleur pour les preuves",
+   "Angles droits",
+   "Bulletin réutilisé"
+  ],
+  "rules": [
+   {
+    "name": "La règle de la preuve",
+    "body": "Le vert n'apparaît que sur ce qui se vérifie.",
+    "section": "colors"
+   }
+  ],
+  "dos": [
+   "Mesure toujours avec son seuil",
+   "Nombres isolés en arabe"
+  ],
+  "donts": [
+   "Vert décoratif",
+   "Angles arrondis",
+   "Photo d'ailleurs présentée comme la coopérative"
+  ]
+ }
+}

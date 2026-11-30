@@ -32,6 +32,9 @@ export const fr: Contenu = {
     fiche: 'Fiche technique (PDF)', voirLot: 'Voir le lot', demander: 'Demander une cotation', numeroLot: 'Numéro de lot',
     chercher: 'Retrouver le lot', lotIntrouvable: 'Ce numéro de lot est introuvable. Vérifiez-le sur l\'étiquette, ou choisissez dans la liste.',
     tousLesLots: 'Tous les lots', du: 'du', au: 'au',
+    bulletin: 'Bulletin d\'analyse', seuil: 'seuil', dernierLot: 'Dernier lot', verifierLot: 'Vérifier un lot', illustration: 'photo d\'illustration',
+    credits: 'Crédits', creditsIntro: 'Photographies sous licence libre, avec leurs auteurs. Démonstration : coopérative fictive.', licence: 'Licence', source: 'Source', modifiee: 'modifiée (deux tons, recadrage), sous la même licence',
+    photos: { recolte: 'Cueillette des olives sous un olivier, filets étendus au sol', oliveraie: 'Oliveraie sur une terre sèche, collines au loin', branche: 'Branche d\'olivier portant des olives mûres', moulin: 'Olives fraîchement récoltées dans une trémie de moulin' },
     membres: 'membres', tonnes: 'tonnes par an', temperature: 'trituration à moins de',
   },
   formulaire: {
