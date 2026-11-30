@@ -1,12 +1,21 @@
 ---
-import Site from '../../layouts/Site.astro';
-import { LANGS, type Lang } from '../../i18n';
-import { contenu } from '../../contenu';
+import Site from "../../layouts/Site.astro";
+import T from "../../composants/T.astro";
+import { LANGS, url, type Lang } from "../../i18n";
+import { contenu } from "../../contenu";
+import { COOPERATIVE, HUILES } from "../../donnees";
+import { nombre } from "../../format";
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const c = contenu[lang];
-const PAGE = 'contact';
+const L = c.libelles;
 ---
-<Site lang={lang} page={PAGE} titre={`${c.titres[PAGE]} · ${c.nom}`} description={c.demo}>
-  <h1>{c.titres[PAGE]}</h1>
+<Site lang={lang} page="contact">
+  <h1>{c.titres.contact}</h1>
+  <p class="intro"><T t={c.pages.contact.intro} /></p>
+  <address>
+    <p><T t={c.pages.contact.adresse} /></p>
+    <p><T t={c.pages.contact.horaires} /></p>
+    <p>{c.pages.contact.ecrire} : <a href={'mailto:' + COOPERATIVE.courriel} dir="ltr">{COOPERATIVE.courriel}</a> · <bdi>{COOPERATIVE.telephone}</bdi></p>
+  </address>
 </Site>

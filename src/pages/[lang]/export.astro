@@ -1,12 +1,27 @@
 ---
-import Site from '../../layouts/Site.astro';
-import { LANGS, type Lang } from '../../i18n';
-import { contenu } from '../../contenu';
+import Site from "../../layouts/Site.astro";
+import T from "../../composants/T.astro";
+import { LANGS, url, type Lang } from "../../i18n";
+import { contenu } from "../../contenu";
+import { COOPERATIVE, HUILES } from "../../donnees";
+import { nombre } from "../../format";
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const c = contenu[lang];
-const PAGE = 'export';
+const L = c.libelles;
 ---
-<Site lang={lang} page={PAGE} titre={`${c.titres[PAGE]} · ${c.nom}`} description={c.demo}>
-  <h1>{c.titres[PAGE]}</h1>
+<Site lang={lang} page="export">
+  <h1>{c.titres.export}</h1>
+  <p class="intro"><T t={c.pages.export.intro} /></p>
+  {c.pages.export.sections.map((s) => <section><h2><T t={s.titre} /></h2><p><T t={s.texte} /></p></section>)}
+  <table class="moq">
+    <thead><tr><th scope="col">{c.titres.huiles}</th><th scope="col">{L.moq}</th><th scope="col">{L.conditionnement.bouteille} / {L.conditionnement.fut}</th></tr></thead>
+    <tbody>
+      {HUILES.map((h) => (
+        <tr data-moq={h.id}><th scope="row">{c.huiles[h.id].nom}</th><td><bdi>{nombre(h.moqLitres, lang)} {L.litres}</bdi></td>
+          <td>{h.conditionnements.map((k, i) => <>{i > 0 && ' · '}{L.conditionnement[k.type]} <bdi>{nombre(k.litres, lang)} {L.litres}</bdi></>)}</td></tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="echantillons"><T t={c.pages.export.echantillons} /></p>
 </Site>

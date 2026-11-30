@@ -1,10 +1,14 @@
 ---
 import { LANGS, NOM_LANGUE, dir, url, type Lang } from '../i18n';
 import { contenu } from '../contenu';
+import T from '../composants/T.astro';
 
-interface Props { lang: Lang; page: string; titre: string; description: string }
-const { lang, page, titre, description } = Astro.props;
+interface Props { lang: Lang; page: string; titre?: string; description?: string }
+const { lang, page } = Astro.props;
 const c = contenu[lang];
+const meta = (c.meta as Record<string, { titre: string; description: string }>)[page];
+const titre = Astro.props.titre ?? meta.titre;
+const description = Astro.props.description ?? meta.description;
 const site = Astro.site!.toString().replace(/\/$/, '');
 const ici = url(lang, page);
 ---
@@ -21,7 +25,7 @@ const ici = url(lang, page);
     <slot name="head" />
   </head>
   <body>
-    <p class="demo" data-demo>{c.demo}</p>
+    <p class="demo" data-demo><T t={c.demo} /></p>
     <header class="entete">
       <a class="marque" href={url(lang, '')}>{c.nom}</a>
       <nav aria-label={c.navigation}>

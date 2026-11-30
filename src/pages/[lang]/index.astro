@@ -1,12 +1,33 @@
 ---
-import Site from '../../layouts/Site.astro';
-import { LANGS, type Lang } from '../../i18n';
-import { contenu } from '../../contenu';
+import Site from "../../layouts/Site.astro";
+import T from "../../composants/T.astro";
+import { LANGS, url, type Lang } from "../../i18n";
+import { contenu } from "../../contenu";
+import { COOPERATIVE, HUILES } from "../../donnees";
+import { nombre } from "../../format";
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const c = contenu[lang];
-const PAGE = '';
+const L = c.libelles;
+const organisation = { '@context': 'https://schema.org', '@type': 'Organization', name: c.nom, url: Astro.site + url(lang, ''), description: c.meta[''].description, areaServed: 'Worldwide', address: { '@type': 'PostalAddress', addressRegion: COOPERATIVE.region, addressCountry: 'MA' } };
 ---
-<Site lang={lang} page={PAGE} titre={`${c.titres[PAGE]} · ${c.nom}`} description={c.demo}>
-  <h1>{c.titres[PAGE]}</h1>
+<Site lang={lang} page="">
+  <script type="application/ld+json" slot="head" set:html={JSON.stringify(organisation)} />
+  <section class="ouverture">
+    <h1><T t={c.pages.accueil.accroche} /></h1>
+    <p class="intro"><T t={c.pages.accueil.intro} /></p>
+    <a class="appel" href={url(lang, 'contact')}>{c.pages.accueil.appel}</a>
+  </section>
+  <dl class="chiffres">
+    <div><dt>{L.membres}</dt><dd><bdi>{nombre(COOPERATIVE.membres, lang)}</bdi></dd></div>
+    <div><dt>{L.hectares}</dt><dd><bdi>{nombre(COOPERATIVE.hectares, lang)}</bdi></dd></div>
+    <div><dt>{L.tonnes}</dt><dd><bdi>{nombre(COOPERATIVE.tonnesAn, lang)}</bdi></dd></div>
+  </dl>
+  <section class="arguments">
+    {c.pages.accueil.arguments.map((a) => <article><h2><T t={a.titre} /></h2><p><T t={a.texte} /></p></article>)}
+  </section>
+  <section class="vitrine-huiles">
+    <h2>{c.titres.huiles}</h2>
+    <ul>{HUILES.map((h) => <li><a href={url(lang, 'huiles') + '#' + h.id}>{c.huiles[h.id].nom}</a> — {L.categorie[h.categorie]}</li>)}</ul>
+  </section>
 </Site>

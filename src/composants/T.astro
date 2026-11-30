@@ -1,0 +1,6 @@
+---
+/** Un texte de contenu, nombres isolés (voir bidi). */
+import { bidi } from '../format';
+interface Props { t: string }
+---
+<Fragment set:html={bidi(Astro.props.t)} />

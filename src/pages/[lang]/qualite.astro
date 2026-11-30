@@ -1,12 +1,26 @@
 ---
-import Site from '../../layouts/Site.astro';
-import { LANGS, type Lang } from '../../i18n';
-import { contenu } from '../../contenu';
+import Site from "../../layouts/Site.astro";
+import T from "../../composants/T.astro";
+import { LANGS, url, type Lang } from "../../i18n";
+import { contenu } from "../../contenu";
+import { COOPERATIVE, HUILES } from "../../donnees";
+import { nombre } from "../../format";
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const c = contenu[lang];
-const PAGE = 'qualite';
+const L = c.libelles;
+const SEUILS = [['acidite', '≤ 0,8 %', '≤ 0.8 %'], ['peroxydes', '≤ 20 meq O₂/kg', '≤ 20 meq O₂/kg'], ['k232', '≤ 2,50', '≤ 2.50'], ['k270', '≤ 0,22', '≤ 0.22'], ['polyphenols', '—', '—']] as const;
 ---
-<Site lang={lang} page={PAGE} titre={`${c.titres[PAGE]} · ${c.nom}`} description={c.demo}>
-  <h1>{c.titres[PAGE]}</h1>
+<Site lang={lang} page="qualite">
+  <h1>{c.titres.qualite}</h1>
+  <p class="intro"><T t={c.pages.qualite.intro} /></p>
+  <table class="analyses">
+    <caption>{c.pages.qualite.seuils}</caption>
+    <tbody>
+      {SEUILS.map(([k, fr, en]) => (
+        <tr><th scope="row"><T t={L[k]} /></th><td><T t={c.pages.qualite.analyses[k]} /></td><td class="seuil"><bdi>{lang === 'en' ? en : fr}</bdi></td></tr>
+      ))}
+    </tbody>
+  </table>
+  <p class="note"><T t={c.pages.qualite.note} /></p>
 </Site>

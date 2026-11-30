@@ -1,12 +1,18 @@
 ---
-import Site from '../../layouts/Site.astro';
-import { LANGS, type Lang } from '../../i18n';
-import { contenu } from '../../contenu';
+import Site from "../../layouts/Site.astro";
+import T from "../../composants/T.astro";
+import { LANGS, url, type Lang } from "../../i18n";
+import { contenu } from "../../contenu";
+import { COOPERATIVE, HUILES } from "../../donnees";
+import { nombre } from "../../format";
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const c = contenu[lang];
-const PAGE = 'cooperative';
+const L = c.libelles;
 ---
-<Site lang={lang} page={PAGE} titre={`${c.titres[PAGE]} · ${c.nom}`} description={c.demo}>
-  <h1>{c.titres[PAGE]}</h1>
+<Site lang={lang} page="cooperative">
+  <h1>{c.titres.cooperative}</h1>
+  <p class="intro"><T t={c.pages.cooperative.intro} /></p>
+  {c.pages.cooperative.sections.map((s) => <section><h2><T t={s.titre} /></h2><p><T t={s.texte} /></p></section>)}
+  <p class="fait">{L.temperature} <bdi>{nombre(COOPERATIVE.temperatureMax, lang)} °C</bdi></p>
 </Site>
