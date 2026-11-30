@@ -1,0 +1,39 @@
+---
+import { LANGS, NOM_LANGUE, dir, url, type Lang } from '../i18n';
+import { contenu } from '../contenu';
+
+interface Props { lang: Lang; page: string; titre: string; description: string }
+const { lang, page, titre, description } = Astro.props;
+const c = contenu[lang];
+const site = Astro.site!.toString().replace(/\/$/, '');
+const ici = url(lang, page);
+---
+<!doctype html>
+<html lang={lang} dir={dir(lang)}>
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>{titre}</title>
+    <meta name="description" content={description} />
+    <link rel="canonical" href={site + ici} />
+    {LANGS.map((l) => <link rel="alternate" hreflang={l} href={site + url(l, page)} />)}
+    <link rel="alternate" hreflang="x-default" href={site + url('fr', page)} />
+    <slot name="head" />
+  </head>
+  <body>
+    <p class="demo" data-demo>{c.demo}</p>
+    <header class="entete">
+      <a class="marque" href={url(lang, '')}>{c.nom}</a>
+      <nav aria-label={c.navigation}>
+        <ul>
+          {c.menu.map(([p, libelle]) => <li><a href={url(lang, p)} aria-current={p === page ? 'page' : undefined}>{libelle}</a></li>)}
+        </ul>
+      </nav>
+      <ul class="langues" aria-label={c.langues}>
+        {LANGS.filter((l) => l !== lang).map((l) => <li><a href={url(l, page)} hreflang={l} lang={l}>{NOM_LANGUE[l]}</a></li>)}
+      </ul>
+    </header>
+    <main><slot /></main>
+    <footer class="pied"><p>{c.demo}</p></footer>
+  </body>
+</html>

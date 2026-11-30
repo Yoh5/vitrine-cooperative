@@ -1,0 +1,12 @@
+---
+import Site from '../../layouts/Site.astro';
+import { LANGS, type Lang } from '../../i18n';
+import { contenu } from '../../contenu';
+export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
+const lang = Astro.params.lang as Lang;
+const c = contenu[lang];
+const PAGE = 'export';
+---
+<Site lang={lang} page={PAGE} titre={`${c.titres[PAGE]} · ${c.nom}`} description={c.demo}>
+  <h1>{c.titres[PAGE]}</h1>
+</Site>
