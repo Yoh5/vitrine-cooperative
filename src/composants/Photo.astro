@@ -4,8 +4,8 @@ import credits from '../credits.json';
 import { contenu } from '../contenu';
 import { url, type Lang } from '../i18n';
 type Cle = 'recolte' | 'oliveraie' | 'branche' | 'moulin';
-interface Props { cle: Cle; lang: Lang; classe?: string; illustration?: boolean; prioritaire?: boolean }
-const { cle, lang, classe = '', illustration = false, prioritaire = false } = Astro.props;
+interface Props { cle: Cle; lang: Lang; classe?: string; prioritaire?: boolean }
+const { cle, lang, classe = '', prioritaire = false } = Astro.props;
 const c = contenu[lang];
 const cr = (credits as Record<Cle, { auteur: string; licence: string }>)[cle];
 ---
@@ -14,5 +14,5 @@ const cr = (credits as Record<Cle, { auteur: string; licence: string }>)[cle];
     <img src={`/photos/${cle}-1600.jpg`} srcset={`/photos/${cle}-800.jpg 800w, /photos/${cle}-1600.jpg 1600w`} sizes="(min-width: 960px) 60vw, 100vw"
       alt={c.libelles.photos[cle]} loading={prioritaire ? 'eager' : 'lazy'} decoding="async" />
   </div>
-  <figcaption>{illustration && <span>{c.libelles.illustration} · </span>}<a href={url(lang, 'credits')} dir="ltr">{cr.auteur}, {cr.licence}</a></figcaption>
+  <figcaption><span>{c.libelles.illustration} · </span><a href={url(lang, 'credits')} dir="ltr">{cr.auteur}, {cr.licence}</a></figcaption>
 </figure>

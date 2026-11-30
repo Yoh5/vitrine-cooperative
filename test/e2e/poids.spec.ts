@@ -1,4 +1,4 @@
-import { writeFileSync } from 'node:fs';
+import { mkdirSync, writeFileSync } from 'node:fs';
 import { expect, test } from '@playwright/test';
 
 /** Poids transféré et temps de chargement de chaque page (Edge, serveur local) ; budget : 700 Ko par page. */
@@ -18,6 +18,7 @@ test('poids et chargement des pages (premier chargement, sans cache)', async ({ 
     mesures.push({ page: chemin, ...m });
     await ctx.close();
   }
-  writeFileSync('outils/poids.json', JSON.stringify(mesures, null, 1));
+  mkdirSync('test-results', { recursive: true });
+  writeFileSync('test-results/poids.json', JSON.stringify(mesures, null, 1));
   for (const m of mesures) expect(m.ko, m.page).toBeLessThan(700);
 });

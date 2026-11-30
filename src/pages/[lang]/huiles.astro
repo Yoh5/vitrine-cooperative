@@ -1,7 +1,7 @@
 ---
 import Site from "../../layouts/Site.astro";
 import T from "../../composants/T.astro";
-import { LANGS, url, type Lang } from "../../i18n";
+import { LANGS, VARIETE, url, type Lang } from "../../i18n";
 import { contenu } from "../../contenu";
 import { COOPERATIVE, HUILES } from "../../donnees";
 import { nombre } from "../../format";
@@ -23,7 +23,7 @@ const produits = HUILES.map((h) => ({ '@context': 'https://schema.org', '@type':
       <p class="categorie">{L.categorie[h.categorie]}</p>
       <p><T t={c.huiles[h.id].description} /></p>
       <dl class="fiche">
-        <div><dt>{L.variete}</dt><dd>{lang === 'ar' ? 'البيشولين المغربية' : 'Picholine marocaine'}</dd></div>
+        <div><dt>{L.variete}</dt><dd>{VARIETE[lang]}</dd></div>
         <div><dt>{L.acidMax}</dt><dd><bdi>≤ {nombre(h.acidMax, lang, 1)} %</bdi></dd></div>
         <div><dt>{L.moq}</dt><dd><bdi>{nombre(h.moqLitres, lang)} {L.litres}</bdi></dd></div>
       </dl>

@@ -22,6 +22,7 @@ export type Contenu = {
     bulletin: string; seuil: string; dernierLot: string; verifierLot: string; illustration: string;
     credits: string; creditsIntro: string; licence: string; source: string; modifiee: string;
     photos: Record<'recolte' | 'oliveraie' | 'branche' | 'moulin', string>;
+    tampon: string;
     membres: string; tonnes: string; temperature: string;
   };
   formulaire: {

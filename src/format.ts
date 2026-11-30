@@ -12,7 +12,7 @@ const echapper = (s: string) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').r
 
 /** Texte sûr en HTML, dont chaque nombre (et code de lot) est isolé dans <bdi> : dans une page arabe, il ne s'inverse pas. */
 export function bidi(texte: string): string {
-  return echapper(texte).replace(/(OL-\d{4}-\d{2}|\d[\d .,]*(?:\s?(?:%|°C|L|ml|ha|mg\/kg|nm))?)/g, '<bdi>$1</bdi>');
+  return echapper(texte).replace(/(OL-\d{4}-\d{2}|\d(?:[\d .,]*\d)?(?:\s?(?:%|°C|L|ml|ha|mg\/kg|nm)(?![\p{L}]))?)/gu, '<bdi>$1</bdi>');
 }
 
 /** Date ISO → « 15 octobre 2025 » dans la langue (calendrier grégorien, chiffres occidentaux). */

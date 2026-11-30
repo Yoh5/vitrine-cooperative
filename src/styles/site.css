@@ -187,6 +187,7 @@ main > .photo:not(.bandeau) .duo { aspect-ratio: 16 / 9; max-width: 720px; }
 .demande label { display: grid; gap: 6px; font-size: 15px; font-weight: 500; }
 .demande input, .demande select, .demande textarea { min-height: 48px; padding: 10px 12px; font: 400 16px 'Readex Pro', system-ui, sans-serif; border: 1px solid #8D927F; background: var(--feuille); color: var(--encre); width: 100%; }
 .demande input[aria-invalid='true'] { border-color: #9B1C12; }
+.envoi-sans-js { min-height: 48px; padding: 0 18px; margin-top: 16px; border: 1.5px solid var(--encre); background: var(--encre); color: var(--feuille); font: 600 16px 'Readex Pro', system-ui, sans-serif; cursor: pointer; }
 .navigation-etapes { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 18px; }
 .navigation-etapes button, .navigation-etapes .envoyer {
   min-height: 48px; padding: 0 18px; border: 1.5px solid var(--encre); background: var(--feuille); color: var(--encre);

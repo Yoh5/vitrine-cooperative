@@ -16,6 +16,6 @@ const L = c.libelles;
   <p class="intro"><T t={c.pages.cooperative.intro} /></p>
   <Photo cle="oliveraie" lang={lang} classe="bandeau" prioritaire />
   {c.pages.cooperative.sections.map((s) => <section><h2><T t={s.titre} /></h2><p><T t={s.texte} /></p></section>)}
-  <Photo cle="moulin" lang={lang} illustration />
+  <Photo cle="moulin" lang={lang} />
   <p class="fait">{L.temperature} <bdi>{nombre(COOPERATIVE.temperatureMax, lang)} °C</bdi></p>
 </Site>

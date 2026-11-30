@@ -6,6 +6,7 @@ import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'pdf
 import { contenu } from '../contenu';
 import { COOPERATIVE, LOTS, type Huile } from '../donnees';
 import { nombre } from '../format';
+import { VARIETE } from '../i18n';
 
 const A4: [number, number] = [595.28, 841.89];
 const M = 56;
@@ -50,7 +51,7 @@ export async function ficheTechnique(h: Huile, l: 'fr' | 'en'): Promise<Uint8Arr
   y -= 10;
   ecrire(c.huiles[h.id].description, 11);
   y -= 8;
-  ligne(L.variete, 'Picholine marocaine');
+  ligne(L.variete, VARIETE[l]);
   ligne(L.acidMax, `max. ${n(h.acidMax, 1)} %`);
   ligne(L.moq, `${n(h.moqLitres)} L`);
   ligne(l === 'en' ? 'Packaging' : 'Conditionnements', h.conditionnements.map((k) => `${L.conditionnement[k.type]} ${n(k.litres)} L`).join(', '));

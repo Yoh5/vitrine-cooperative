@@ -1,7 +1,7 @@
 # Mesures — Coopérative Tazemmourt (démonstration, 30/11/2026)
 
-Tout se relance : `npm run verifier` (types + 125 tests, le site est reconstruit avant), `npx playwright test`
-(8 parcours dans Edge, aucun navigateur téléchargé), `node outils/muter.mjs` (mutations).
+Tout se relance : `npm run verifier` (types + 136 tests, le site est reconstruit avant), `npx playwright test`
+(9 parcours dans Edge, aucun navigateur téléchargé), `node outils/muter.mjs` (mutations).
 
 ## 1. Le site multilingue
 
@@ -39,7 +39,7 @@ Tout se relance : `npm run verifier` (types + 125 tests, le site est reconstruit
 
 | page (premier chargement, sans cache, 390 px) | poids | requêtes |
 |---|---|---|
-| accueil (fr, ar) | 206 Ko | 6 |
+| accueil (fr, ar) | 159 à 206 Ko selon la mesure (image chargée en différé) | 6 |
 | catalogue (en) | 207 Ko | 6 |
 | traçabilité, lot, qualité | 98 à 100 Ko | 4 à 7 |
 | contact | 110 Ko | 7 |
@@ -54,6 +54,25 @@ de gauche à droite, page absente dans une langue, acidité garantie au-dessus d
 mauvaise adresse, numéro de lot non complété, volume nul accepté, quantité minimale ignorée, pays oublié dans le message,
 mention de démonstration retirée des PDF, nombres non isolés en arabe, plan du site sans l'arabe.
 
+## 5 bis. Relecture indépendante (30/11) et vérification de l'arabe
+
+Un relecteur neuf a lu tout le code : 0 critique, 6 importants, 11 mineurs. Corrigés, chacun avec un test vu rouge puis
+vert (`test/revue.test.ts`, parcours sans JavaScript) : formulaire impossible à envoyer sans JavaScript ; exemple anglais
+« 1,200 » refusé par le contrôle ; chiffres arabes-indiens du clavier arabe refusés ; lien WhatsApp vers un numéro
+inventé qui pouvait appartenir à quelqu'un (désormais sans destinataire) ; double barre oblique dans les données
+structurées ; alertes relues à chaque touche ; pas de page 404 (ajoutée, trilingue, rattrape « ol-2026-03 » dans
+l'adresse). Mineurs corrigés : focus après « Précédent », tampon « Démonstration » au lieu de « Qualité », toutes les photos
+légendées « photo d'illustration », variété traduite en anglais, isolement des nombres plus robuste. Restent : liste des
+conditionnements non filtrée par huile, recherche de lot sans JavaScript, page racine sans choix de langue.
+
+**Arabe (personne ne le lisant dans l'équipe) :** trois contrôles indépendants de l'auteur.
+1. Traduction retour par deux autres modèles (Qwen, DeepSeek ; 0,006 $), sans voir le français : sens conforme ;
+   naturel moyen 4,85 et 4,97 sur 5 ; 8 textes signalés, jamais par les deux. 5 signalements rejetés après vérification
+   (ex. « أربعة زيوت » est correct, « زيت » étant masculin ; « بكر » est le terme normalisé), 4 améliorations appliquées.
+2. LanguageTool (règles arabes) : 76 remarques, presque toutes des noms propres ou termes techniques hors dictionnaire et
+   trois règles mal appliquées ; une convention retenue et appliquée partout (tanwîn sur la lettre : « صحيحًا »).
+3. Limite : ce n'est pas la relecture d'un arabophone. À faire relire avant tout usage réel.
+
 ## 6. Ce que les tests ont attrapé pendant la construction
 
 - Noms de parcelles restés en français sur les pages arabes et anglaises ; puis une conversion arrêtée à mi-chemin
@@ -63,7 +82,7 @@ mention de démonstration retirée des PDF, nombres non isolés en arabe, plan d
 
 ## 7. Limites
 
-- **L'arabe est rédigé par moi et n'est pas encore relu par un arabophone** (`docs/relecture-ar.md`, 159 textes).
+- **L'arabe est rédigé par moi et vérifié par deux modèles et un correcteur, mais pas relu par un arabophone** (`docs/relecture-ar.md`).
 - Fiches techniques en français et en anglais seulement (la bibliothèque PDF ne met pas l'arabe en forme ; la page arabe le dit).
 - Coopérative, lots, analyses, laboratoire et certifications fictifs ; aucun vrai label ni organisme. La photo du moulin
   a été prise en Grèce (« photo d'illustration »).

@@ -9,4 +9,7 @@ export const isLang = (x: string | undefined): x is Lang => LANGS.includes(x as 
 export const url = (l: Lang, p: string) => `/${l}/${p ? p.replace(/^\/|\/$/g, '') + '/' : ''}`;
 
 /** Le nom de chaque langue, écrit dans cette langue (pour le sélecteur). */
+/** La variété, dans chaque langue. */
+export const VARIETE: Record<Lang, string> = { fr: 'Picholine marocaine', en: 'Moroccan Picholine', ar: 'البيشولين المغربية' };
+
 export const NOM_LANGUE: Record<Lang, string> = { fr: 'Français', ar: 'العربية', en: 'English' };

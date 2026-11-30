@@ -1,0 +1,55 @@
+---
+/** Page introuvable, en trois langues : la recherche de lot, et un rattrapage des adresses de lot mal tapées. */
+import '../styles/site.css';
+import { LANGS, NOM_LANGUE, url } from '../i18n';
+import { contenu } from '../contenu';
+import { LOTS } from '../donnees';
+const TITRE = { fr: 'Page introuvable', en: 'Page not found', ar: 'الصفحة غير موجودة' } as const;
+const TEXTE = { fr: 'Cette adresse n\'existe pas. Pour un lot, saisissez son numéro :', en: 'This address does not exist. For a lot, enter its number:', ar: 'هذا العنوان غير موجود. للبحث عن دفعة، أدخل رقمها:' } as const;
+---
+<!doctype html>
+<html lang="fr">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <title>{TITRE.fr} · {TITRE.en} · {TITRE.ar}</title>
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+  </head>
+  <body>
+    <p class="demo">{contenu.fr.demo}</p>
+    <main data-lots={LOTS.map((l) => l.numero).join(' ')}>
+      {LANGS.map((l) => (
+        <section lang={l} dir={l === 'ar' ? 'rtl' : 'ltr'}>
+          <h1>{TITRE[l]}</h1>
+          <p>{TEXTE[l]}</p>
+          <form class="chercher" data-chercher-lot data-base={url(l, 'tracabilite')} data-lots={LOTS.map((x) => x.numero).join(' ')} data-introuvable={contenu[l].libelles.lotIntrouvable}>
+            <label for={`lot-${l}`}>{contenu[l].libelles.numeroLot}</label>
+            <input id={`lot-${l}`} name="lot" dir="ltr" autocomplete="off" placeholder="OL-2026-03" />
+            <button type="submit">{contenu[l].libelles.chercher}</button>
+            <p class="erreur" role="alert" hidden></p>
+          </form>
+          <p><a href={url(l, '')}>{NOM_LANGUE[l]} — {contenu[l].nom}</a></p>
+        </section>
+      ))}
+    </main>
+    <script>
+      import { normaliserLot } from '../donnees';
+      // /xx/tracabilite/<n'importe quoi>/ : si c'est un lot connu mal écrit (« ol-2026-03 »), on y va
+      const lots = new Set((document.querySelector('main')?.dataset.lots ?? '').split(' '));
+      const m = location.pathname.match(/^\/(fr|ar|en)\/tracabilite\/([^/]+)\/?$/);
+      const n = m ? normaliserLot(decodeURIComponent(m[2])) : null;
+      if (m && n && lots.has(n)) location.replace(`/${m[1]}/tracabilite/${n}/`);
+      for (const f of document.querySelectorAll<HTMLFormElement>('form[data-chercher-lot]')) {
+        const erreur = f.querySelector<HTMLElement>('[role=alert]')!;
+        f.addEventListener('submit', (e) => {
+          e.preventDefault();
+          const x = normaliserLot(new FormData(f).get('lot')?.toString() ?? '');
+          if (x && lots.has(x)) { location.href = `${f.dataset.base}${x}/`; return; }
+          erreur.textContent = f.dataset.introuvable ?? '';
+          erreur.hidden = false;
+        });
+      }
+    </script>
+  </body>
+</html>

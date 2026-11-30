@@ -12,14 +12,15 @@ aux **acheteurs professionnels étrangers** (importateurs, distributeurs, épice
 
 ## Résultats (détail et commandes dans [MESURES.md](MESURES.md))
 
-- 49 pages construites ; 125 tests et 8 parcours dans un vrai navigateur passent.
+- 50 pages construites (dont une page 404 trilingue) ; 136 tests et 9 parcours dans un vrai navigateur passent.
 - Les 8 QR codes décodés par test mènent au bon lot ; chaque lot respecte les seuils du Conseil oléicole international.
 - **13 / 13 erreurs injectées** (hreflang faux, arabe de gauche à droite, QR vers la mauvaise adresse…) font échouer les tests.
 - Aucun débordement à 320, 390 et 1 440 px ; aucune requête hors du site ; 98 à 207 Ko par page au premier chargement.
+- Arabe vérifié par traduction retour (deux modèles) et par un correcteur arabe ; pas encore par un arabophone.
 
 ## Limites
 
-Données fictives (coopérative, lots, analyses, certifications) ; arabe **pas encore relu par un arabophone** ; fiches
+Données fictives (coopérative, lots, analyses, certifications) ; arabe vérifié par outils mais **pas encore relu par un arabophone** ; fiches
 PDF en français et en anglais seulement ; pas d'envoi côté serveur.
 
 ## Lancer
@@ -27,8 +28,8 @@ PDF en français et en anglais seulement ; pas d'envoi côté serveur.
 ```bash
 npm install
 npm run dev          # http://localhost:4321/fr/
-npm run verifier     # types + 125 tests (construit le site)
-npx playwright test  # 8 parcours dans Edge (déjà installé)
+npm run verifier     # types + 136 tests (construit le site)
+npx playwright test  # 9 parcours dans Edge (déjà installé)
 node outils/muter.mjs
 ```
 

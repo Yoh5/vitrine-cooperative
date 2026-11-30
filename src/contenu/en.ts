@@ -35,6 +35,7 @@ export const en: Contenu = {
     bulletin: 'Lab report', seuil: 'limit', dernierLot: 'Latest lot', verifierLot: 'Check a lot', illustration: 'illustrative photo',
     credits: 'Credits', creditsIntro: 'Freely licensed photographs, with their authors. Demonstration: fictitious cooperative.', licence: 'Licence', source: 'Source', modifiee: 'modified (duotone, crop), under the same licence',
     photos: { recolte: 'Olive picking under an olive tree, nets spread on the ground', oliveraie: 'Olive grove on dry land, hills in the distance', branche: 'Olive branch bearing ripe olives', moulin: 'Freshly harvested olives in a mill hopper' },
+    tampon: 'Demonstration',
     membres: 'members', tonnes: 'tonnes a year', temperature: 'milled below',
   },
   formulaire: {

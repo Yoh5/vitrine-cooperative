@@ -1,7 +1,7 @@
 ---
 import Site from '../../../layouts/Site.astro';
 import T from '../../../composants/T.astro';
-import { LANGS, url, type Lang } from '../../../i18n';
+import { LANGS, VARIETE, url, type Lang } from '../../../i18n';
 import { contenu } from '../../../contenu';
 import { HUILES, LOTS, type Lot } from '../../../donnees';
 import { date, nombre } from '../../../format';
@@ -23,7 +23,7 @@ const description = `${c.titres.tracabilite} ${lot.numero} : ${nomHuile}, ${c.pa
   <p class="huile-du-lot"><a href={url(lang, 'huiles') + '#' + h.id}>{nomHuile}</a> — {L.categorie[h.categorie]}</p>
   <dl class="lot">
     <div><dt>{L.parcelle}</dt><dd>{c.parcelles[lot.parcelle]} (<bdi>{nombre(lot.hectares, lang)} {L.hectares}</bdi>)</dd></div>
-    <div><dt>{L.variete}</dt><dd>{lang === 'ar' ? 'البيشولين المغربية' : 'Picholine marocaine'}</dd></div>
+    <div><dt>{L.variete}</dt><dd>{VARIETE[lang]}</dd></div>
     <div><dt>{L.recolte}</dt><dd>{L.du} <bdi>{date(lot.recolte[0], lang)}</bdi> {L.au} <bdi>{date(lot.recolte[1], lang)}</bdi></dd></div>
     <div><dt>{L.trituration}</dt><dd><bdi>{date(lot.trituration, lang)}</bdi></dd></div>
     <div><dt>{L.volumeLot}</dt><dd><bdi>{nombre(lot.litres, lang)} {L.litres}</bdi></dd></div>

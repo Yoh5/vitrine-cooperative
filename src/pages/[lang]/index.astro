@@ -12,7 +12,7 @@ const lang = Astro.params.lang as Lang;
 const c = contenu[lang];
 const L = c.libelles;
 const dernier = [...LOTS].sort((a, b) => b.trituration.localeCompare(a.trituration))[0];
-const organisation = { '@context': 'https://schema.org', '@type': 'Organization', name: c.nom, url: Astro.site + url(lang, ''), description: c.meta[''].description, areaServed: 'Worldwide', address: { '@type': 'PostalAddress', addressRegion: COOPERATIVE.region, addressCountry: 'MA' } };
+const organisation = { '@context': 'https://schema.org', '@type': 'Organization', name: c.nom, url: new URL(url(lang, ''), Astro.site).href, description: c.meta[''].description, areaServed: 'Worldwide', address: { '@type': 'PostalAddress', addressRegion: COOPERATIVE.region, addressCountry: 'MA' } };
 ---
 <Site lang={lang} page="">
   <script type="application/ld+json" slot="head" set:html={JSON.stringify(organisation)} />

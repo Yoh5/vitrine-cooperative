@@ -27,7 +27,6 @@ export const COOPERATIVE = {
   temperatureMax: 27,
   courriel: 'export@tazemmourt.example',
   telephone: '+212 5 00 00 00 00',
-  whatsapp: '212600000000',
 } as const;
 
 export const HUILES: Huile[] = [
@@ -61,8 +60,11 @@ export const LOTS: Lot[] = [
 ];
 
 /** « ol 2026 03 », « ol-2025-1 », « OL2025/04 » → « OL-AAAA-NN » ; sinon null. */
+const chiffresOccidentaux = (s: string) => s.replace(/[\u0660-\u0669]/g, (c) => String(c.charCodeAt(0) - 0x0660))
+  .replace(/[\u06F0-\u06F9]/g, (c) => String(c.charCodeAt(0) - 0x06F0));
+
 export function normaliserLot(saisie: string): string | null {
-  const m = saisie.trim().toUpperCase().match(/^OL[\s\-/_.]*(\d{4})[\s\-/_.]*(\d{1,2})$/);
+  const m = chiffresOccidentaux(saisie).trim().toUpperCase().match(/^OL[\s\-/_.]*(\d{4})[\s\-/_.]*(\d{1,2})$/);
   return m ? `OL-${m[1]}-${m[2].padStart(2, '0')}` : null;
 }
 

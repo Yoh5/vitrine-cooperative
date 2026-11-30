@@ -25,3 +25,16 @@ test("demande en 3 étapes : retour sans perte, envoi bloqué tant qu'il reste u
   expect(href).toContain('Épicerie Fine Dupont');
   expect(href).toContain('1 200 L');
 });
+
+test.describe('sans JavaScript', () => {
+  test.use({ javaScriptEnabled: false });
+  test('toutes les étapes visibles et un bouton qui envoie le formulaire au courriel', async ({ page }) => {
+    await page.goto('/fr/contact/');
+    const f = page.locator('form[data-demande]');
+    await expect(f.locator('fieldset')).toHaveCount(3);
+    for (const fs of await f.locator('fieldset').all()) await expect(fs).toBeVisible();
+    const envoyer = f.locator('button[type=submit]');
+    await expect(envoyer).toBeVisible();
+    await expect(f).toHaveAttribute('action', /^mailto:/);
+  });
+});

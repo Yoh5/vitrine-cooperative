@@ -35,6 +35,7 @@ export const fr: Contenu = {
     bulletin: 'Bulletin d\'analyse', seuil: 'seuil', dernierLot: 'Dernier lot', verifierLot: 'Vérifier un lot', illustration: 'photo d\'illustration',
     credits: 'Crédits', creditsIntro: 'Photographies sous licence libre, avec leurs auteurs. Démonstration : coopérative fictive.', licence: 'Licence', source: 'Source', modifiee: 'modifiée (deux tons, recadrage), sous la même licence',
     photos: { recolte: 'Cueillette des olives sous un olivier, filets étendus au sol', oliveraie: 'Oliveraie sur une terre sèche, collines au loin', branche: 'Branche d\'olivier portant des olives mûres', moulin: 'Olives fraîchement récoltées dans une trémie de moulin' },
+    tampon: 'Démonstration',
     membres: 'membres', tonnes: 'tonnes par an', temperature: 'trituration à moins de',
   },
   formulaire: {

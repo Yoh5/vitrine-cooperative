@@ -42,7 +42,7 @@ const Titre = titre;
   </table>
   <footer class="bulletin-pied">
     <figure class="qr"><Fragment set:html={qrSvg(adresseQr(lot.numero), `QR ${lot.numero}`)} /></figure>
-    <p class="tampon" aria-hidden="true">{c.titres.qualite}<br /><bdi>{lot.numero}</bdi></p>
+    <p class="tampon" aria-hidden="true">{L.tampon}<br /><bdi>{lot.numero}</bdi></p>
     <p class="note"><T t={c.pages.qualite.note} /></p>
     {lien && <p><a href={url(lang, `tracabilite/${lot.numero}`)}>{L.voirLot}</a></p>}
   </footer>

@@ -50,7 +50,7 @@ describe('composer', () => {
     const corps = decodeURIComponent(m.mailto.split('&body=')[1]);
     expect(corps).toContain('فاطمة الزهراء');
     expect(corps).toContain('نريد عينة قبل الطلب، شكراً.');
-    expect(m.whatsapp.startsWith(`https://wa.me/${COOPERATIVE.whatsapp}?text=`)).toBe(true);
+    expect(m.whatsapp.startsWith("https://wa.me/?text=")).toBe(true);   // démonstration : pas de destinataire
     expect(decodeURIComponent(m.whatsapp.split('?text=')[1])).toContain('Épicerie Fine Dupont');
   });
 });

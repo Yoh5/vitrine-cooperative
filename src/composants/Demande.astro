@@ -23,22 +23,24 @@ const conditionnements = HUILES.flatMap((h) => h.conditionnements.map((k) => `${
   </fieldset>
   <fieldset data-etape="1">
     <legend>{F.etapes[1]}</legend>
-    <label>{F.champs.volumeLitres}<input name="volumeLitres" inputmode="numeric" dir="ltr" autocomplete="off" /></label>
-    <p class="erreur" data-erreur="volumeLitres" role="alert"></p>
-    <label>{F.champs.pays}<input name="pays" autocomplete="country-name" /></label>
-    <p class="erreur" data-erreur="pays" role="alert"></p>
+    <label>{F.champs.volumeLitres}<input name="volumeLitres" aria-describedby="erreur-volumeLitres" inputmode="numeric" dir="ltr" autocomplete="off" /></label>
+    <p class="erreur" id="erreur-volumeLitres" data-erreur="volumeLitres" role="alert"></p>
+    <label>{F.champs.pays}<input name="pays" aria-describedby="erreur-pays" autocomplete="country-name" /></label>
+    <p class="erreur" id="erreur-pays" data-erreur="pays" role="alert"></p>
   </fieldset>
   <fieldset data-etape="2">
     <legend>{F.etapes[2]}</legend>
-    <label>{F.champs.societe}<input name="societe" autocomplete="organization" /></label>
-    <p class="erreur" data-erreur="societe" role="alert"></p>
-    <label>{F.champs.nom}<input name="nom" autocomplete="name" /></label>
-    <p class="erreur" data-erreur="nom" role="alert"></p>
-    <label>{F.champs.email}<input name="email" type="email" dir="ltr" autocomplete="email" /></label>
-    <p class="erreur" data-erreur="email" role="alert"></p>
+    <label>{F.champs.societe}<input name="societe" aria-describedby="erreur-societe" autocomplete="organization" /></label>
+    <p class="erreur" id="erreur-societe" data-erreur="societe" role="alert"></p>
+    <label>{F.champs.nom}<input name="nom" aria-describedby="erreur-nom" autocomplete="name" /></label>
+    <p class="erreur" id="erreur-nom" data-erreur="nom" role="alert"></p>
+    <label>{F.champs.email}<input name="email" aria-describedby="erreur-email" type="email" dir="ltr" autocomplete="email" /></label>
+    <p class="erreur" id="erreur-email" data-erreur="email" role="alert"></p>
     <label>{F.champs.message}<textarea name="message" rows="4"></textarea></label>
   </fieldset>
-  <div class="navigation-etapes">
+  <!-- sans JavaScript : toutes les étapes restent visibles et ce bouton ouvre le courriel (action mailto) -->
+  <button type="submit" class="envoi-sans-js" data-sans-js>{F.envoyerCourriel}</button>
+  <div class="navigation-etapes" data-avec-js hidden>
     <button type="button" data-precedent>{F.precedent}</button>
     <button type="button" data-suivant>{F.suivant}</button>
     <a class="envoyer" data-courriel href="#" role="button" aria-disabled="true">{F.envoyerCourriel}</a>
@@ -66,8 +68,11 @@ const conditionnements = HUILES.flatMap((h) => h.conditionnements.map((k) => `${
       for (const k of CHAMPS_PAR_ETAPE.slice(0, n + 1).flat()) {
         const p = f.querySelector<HTMLElement>(`[data-erreur="${k}"]`)!;
         const champ = f.querySelector<HTMLInputElement>(`[name="${k}"]`)!;
-        p.textContent = (toutes || champ.dataset.touche === '1') && err[k] ? err[k] : '';
-        champ.setAttribute('aria-invalid', err[k] ? 'true' : 'false');
+        const montrer = (toutes || champ.dataset.touche === '1') && !!err[k];
+        const texte = montrer ? err[k] : '';
+        // n'écrire que si le message change : un lecteur d'écran relit chaque alerte réécrite
+        if (p.textContent !== texte) p.textContent = texte;
+        champ.setAttribute('aria-invalid', montrer ? 'true' : 'false');
         if (err[k]) ok = false;
       }
       return ok;
@@ -91,12 +96,14 @@ const conditionnements = HUILES.flatMap((h) => h.conditionnements.map((k) => `${
       if (a.getAttribute('aria-disabled') === 'true') { e.preventDefault(); montrerErreurs(i, true); }
     });
     suiv.addEventListener('click', () => {
-      if (!montrerErreurs(i, true)) return;
+      if (!montrerErreurs(i, true)) { etapes[i].querySelector<HTMLElement>('[aria-invalid="true"]')?.focus(); return; }
       i++;
       afficher();
       etapes[i].querySelector<HTMLElement>('input,select,textarea')?.focus();
     });
-    prec.addEventListener('click', () => { i--; afficher(); });
+    prec.addEventListener('click', () => { i--; afficher(); etapes[i].querySelector<HTMLElement>('input,select,textarea')?.focus(); });
+    f.querySelector<HTMLElement>('[data-sans-js]')!.hidden = true;
+    f.querySelector<HTMLElement>('[data-avec-js]')!.hidden = false;
     afficher();
   }
 </script>

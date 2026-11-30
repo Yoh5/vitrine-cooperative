@@ -12,11 +12,20 @@ export type Saisie = {
   societe: string; nom: string; email: string; message: string;
 };
 
-/** Litres entiers ; espaces de milliers (normaux, insécables, fins) acceptés ; sinon null (jamais deviné). */
-export function lireVolume(s: string): number | null {
-  const t = s.trim();
-  if (!/^\d{1,3}([   ]?\d{3})*$/.test(t)) return null;
-  const n = Number(t.replace(/[   ]/g, ''));
+/** Chiffres arabes-indiens (٠-٩, ۰-۹ : clavier arabe du téléphone) → chiffres occidentaux. Conversion exacte, pas une devinette. */
+export const chiffresOccidentaux = (s: string) => s.replace(/[\u0660-\u0669]/g, (c) => String(c.charCodeAt(0) - 0x0660))
+  .replace(/[\u06F0-\u06F9]/g, (c) => String(c.charCodeAt(0) - 0x06F0));
+
+/**
+ * Litres entiers ; espaces de milliers (normaux, insécables, fins) acceptés ; en anglais, la virgule de milliers stricte
+ * (« 1,200 ») aussi — en français elle voudrait dire 1,2 : refusée. Sinon null (jamais deviné).
+ */
+export function lireVolume(s: string, l: Lang = 'fr'): number | null {
+  const t = chiffresOccidentaux(s).trim();
+  const espaces = /^\d{1,3}([ \u00A0\u202F]?\d{3})*$/.test(t);
+  const virgules = l === 'en' && /^\d{1,3}(,\d{3})+$/.test(t);
+  if (!espaces && !virgules) return null;
+  const n = Number(t.replace(/[ \u00A0\u202F,]/g, ''));
   return n > 0 ? n : null;
 }
 
@@ -25,7 +34,7 @@ const COURRIEL = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
 export function valider(s: Saisie, l: Lang): Record<string, string> {
   const e = contenu[l].formulaire.erreurs;
   const err: Record<string, string> = {};
-  const v = lireVolume(s.volumeLitres);
+  const v = lireVolume(s.volumeLitres, l);
   const moq = HUILES.find((h) => h.id === s.huile)?.moqLitres ?? 0;
   if (v === null) err.volumeLitres = e.volume;
   else if (v < moq) err.volumeLitres = e.moq.replace('{moq}', nombre(moq, l));
@@ -37,7 +46,7 @@ export function valider(s: Saisie, l: Lang): Record<string, string> {
 export function composer(s: Saisie, l: Lang): { sujet: string; corps: string; mailto: string; whatsapp: string } {
   const c = contenu[l];
   const f = c.formulaire.champs;
-  const v = lireVolume(s.volumeLitres);
+  const v = lireVolume(s.volumeLitres, l);
   const huile = c.huiles[s.huile].nom;
   const lignes: [string, string][] = [
     [f.huile, huile], [f.conditionnement, s.conditionnement.replace(/[⁦-⁩]/g, '')], [f.volumeLitres, v === null ? s.volumeLitres : `${nombre(v, l)} L`],
@@ -48,6 +57,7 @@ export function composer(s: Saisie, l: Lang): { sujet: string; corps: string; ma
   return {
     sujet, corps,
     mailto: `mailto:${COOPERATIVE.courriel}?subject=${encodeURIComponent(sujet)}&body=${encodeURIComponent(corps)}`,
-    whatsapp: `https://wa.me/${COOPERATIVE.whatsapp}?text=${encodeURIComponent(`${sujet}\n\n${corps}`)}`,
+    // démonstration : aucun destinataire, le visiteur choisit lui-même (un numéro inventé peut appartenir à quelqu'un)
+    whatsapp: `https://wa.me/?text=${encodeURIComponent(`${sujet}\n\n${corps}`)}`,
   };
 }
