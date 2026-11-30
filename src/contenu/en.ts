@@ -22,6 +22,7 @@ export const en: Contenu = {
     bio: { nom: 'Organic extra virgin', description: 'From groves farmed organically (fictitious certification, demonstration).', gout: 'Ripe fruitiness, apple, floral notes, mild.', usage: 'Organic aisles, specialist shops.' },
     vierge: { nom: 'Virgin', description: 'End of season, for cooking and the food industry.', gout: 'Ripe, round, without marked bitterness.', usage: 'Cooking, canning, food industry.' },
   },
+  parcelles: { nord: 'North grove', saiss: 'Saïss plateau', oued: 'Riverside groves', est: 'East slope' },
   libelles: {
     categorie: { 'vierge-extra': 'Extra virgin', vierge: 'Virgin' },
     conditionnement: { bouteille: 'bottle', bidon: 'tin', cubi: 'bag-in-box', fut: 'drum' },

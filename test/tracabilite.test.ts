@@ -26,7 +26,9 @@ describe('une page par lot et par langue', () => {
       const d = page(chemin);
       const t = d.querySelector('main')!.text;
       expect(t).toContain(lot.numero);
-      expect(t).toContain(lot.parcelle);
+      expect(t).toContain(contenu[l].parcelles[lot.parcelle]);   // nom de parcelle dans la langue de la page
+      // la case Parcelle commence par le nom traduit, jamais par l'identifiant brut
+      expect(d.querySelector('dl.lot dd')!.text.startsWith(contenu[l].parcelles[lot.parcelle])).toBe(true);
       expect(t).toContain(contenu[l].huiles[lot.huile].nom);
       expect(d.querySelector('[data-acidite]')!.text).toMatch(/\d/);
       expect(d.querySelector('svg[data-qr]')).not.toBeNull();

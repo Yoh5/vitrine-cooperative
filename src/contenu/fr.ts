@@ -22,6 +22,7 @@ export const fr: Contenu = {
     bio: { nom: 'Vierge extra biologique', description: 'Issue de vergers conduits en agriculture biologique (certification fictive, démonstration).', gout: 'Fruité mûr, pomme, notes florales, douceur.', usage: 'Rayons bio, épiceries spécialisées.' },
     vierge: { nom: 'Vierge', description: 'Fin de campagne, pour la cuisine et l\'industrie agroalimentaire.', gout: 'Fruité mûr, rond, sans amertume marquée.', usage: 'Cuisson, conserverie, industrie.' },
   },
+  parcelles: { nord: 'Verger du Nord', saiss: 'Plateau du Saïss', oued: "Vergers de l'oued", est: 'Coteau est' },
   libelles: {
     categorie: { 'vierge-extra': 'Vierge extra', vierge: 'Vierge' },
     conditionnement: { bouteille: 'bouteille', bidon: 'bidon', cubi: 'cubi', fut: 'fût' },

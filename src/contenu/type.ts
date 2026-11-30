@@ -1,5 +1,5 @@
 import type { Page } from '../i18n';
-import type { Conditionnement, Huile, HuileId } from '../donnees';
+import type { Conditionnement, Huile, HuileId, ParcelleId } from '../donnees';
 
 type Bloc = { titre: string; texte: string };
 
@@ -9,6 +9,7 @@ export type Contenu = {
   menu: [Page, string][];
   titres: Record<Page, string>;
   meta: Record<Page, { titre: string; description: string }>;
+  parcelles: Record<ParcelleId, string>;
   huiles: Record<HuileId, { nom: string; description: string; gout: string; usage: string }>;
   libelles: {
     categorie: Record<Huile['categorie'], string>;

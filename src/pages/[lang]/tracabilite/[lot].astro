@@ -15,14 +15,14 @@ const L = c.libelles;
 const h = HUILES.find((x) => x.id === lot.huile)!;
 const nomHuile = c.huiles[h.id].nom;
 const titre = `${lot.numero} · ${nomHuile} · ${c.nom}`;
-const description = `${c.titres.tracabilite} ${lot.numero} : ${nomHuile}, ${lot.parcelle}. ${c.demo}`;
+const description = `${c.titres.tracabilite} ${lot.numero} : ${nomHuile}, ${c.parcelles[lot.parcelle]}. ${c.demo}`;
 ---
 <Site lang={lang} page={`tracabilite/${lot.numero}`} titre={titre} description={description}>
   <p class="fil"><a href={url(lang, 'tracabilite')}>{c.titres.tracabilite}</a></p>
   <h1><bdi>{lot.numero}</bdi></h1>
   <p class="huile-du-lot"><a href={url(lang, 'huiles') + '#' + h.id}>{nomHuile}</a> — {L.categorie[h.categorie]}</p>
   <dl class="lot">
-    <div><dt>{L.parcelle}</dt><dd>{lot.parcelle} (<bdi>{nombre(lot.hectares, lang)} {L.hectares}</bdi>)</dd></div>
+    <div><dt>{L.parcelle}</dt><dd>{c.parcelles[lot.parcelle]} (<bdi>{nombre(lot.hectares, lang)} {L.hectares}</bdi>)</dd></div>
     <div><dt>{L.variete}</dt><dd>{lang === 'ar' ? 'البيشولين المغربية' : 'Picholine marocaine'}</dd></div>
     <div><dt>{L.recolte}</dt><dd>{L.du} <bdi>{date(lot.recolte[0], lang)}</bdi> {L.au} <bdi>{date(lot.recolte[1], lang)}</bdi></dd></div>
     <div><dt>{L.trituration}</dt><dd><bdi>{date(lot.trituration, lang)}</bdi></dd></div>
