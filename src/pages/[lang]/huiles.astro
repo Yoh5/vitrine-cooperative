@@ -27,6 +27,7 @@ const produits = HUILES.map((h) => ({ '@context': 'https://schema.org', '@type':
       </dl>
       <p class="gout"><T t={c.huiles[h.id].gout} /></p>
       <p class="usage"><T t={c.huiles[h.id].usage} /></p>
+      <p class="fiches">{L.fiche} : <a href={`/fiches/${h.id}-fr.pdf`} lang="fr">Français</a> · <a href={`/fiches/${h.id}-en.pdf`} lang="en">English</a></p>
       <ul class="conditionnements">{h.conditionnements.map((k) => <li>{L.conditionnement[k.type]} <bdi>{nombre(k.litres, lang)} {L.litres}</bdi></li>)}</ul>
     </article>
   ))}
