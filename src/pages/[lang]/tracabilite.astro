@@ -1,10 +1,10 @@
 ---
-import Site from "../../layouts/Site.astro";
-import T from "../../composants/T.astro";
-import { LANGS, url, type Lang } from "../../i18n";
-import { contenu } from "../../contenu";
-import { COOPERATIVE, HUILES } from "../../donnees";
-import { nombre } from "../../format";
+import Site from '../../layouts/Site.astro';
+import T from '../../composants/T.astro';
+import { LANGS, url, type Lang } from '../../i18n';
+import { contenu } from '../../contenu';
+import { LOTS } from '../../donnees';
+import { date } from '../../format';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
 const c = contenu[lang];
@@ -13,5 +13,31 @@ const L = c.libelles;
 <Site lang={lang} page="tracabilite">
   <h1>{c.titres.tracabilite}</h1>
   <p class="intro"><T t={c.pages.tracabilite.intro} /></p>
-  <p class="aide"><T t={c.pages.tracabilite.aide} /></p>
+  <form class="chercher" data-chercher-lot data-base={url(lang, 'tracabilite')} data-lots={LOTS.map((l) => l.numero).join(' ')} data-introuvable={L.lotIntrouvable}>
+    <label for="numero-lot">{L.numeroLot}</label>
+    <input id="numero-lot" name="lot" autocomplete="off" autocapitalize="characters" spellcheck="false" dir="ltr" placeholder="OL-2026-03" aria-describedby="aide-lot" />
+    <button type="submit">{L.chercher}</button>
+    <p id="aide-lot" class="aide"><T t={c.pages.tracabilite.aide} /></p>
+    <p class="erreur" role="alert" hidden></p>
+  </form>
+  <h2>{L.tousLesLots}</h2>
+  <ul class="lots">
+    {LOTS.map((l) => (
+      <li data-lot={l.numero}><a href={url(lang, `tracabilite/${l.numero}`)}><bdi>{l.numero}</bdi></a> — {c.huiles[l.huile].nom}, {L.trituration} <bdi>{date(l.trituration, lang)}</bdi></li>
+    ))}
+  </ul>
 </Site>
+<script>
+  import { normaliserLot } from '../../donnees';
+  for (const f of document.querySelectorAll<HTMLFormElement>('form[data-chercher-lot]')) {
+    const erreur = f.querySelector<HTMLElement>('[role=alert]')!;
+    const connus = new Set((f.dataset.lots ?? '').split(' '));
+    f.addEventListener('submit', (e) => {
+      e.preventDefault();
+      const n = normaliserLot(new FormData(f).get('lot')?.toString() ?? '');
+      if (n && connus.has(n)) { location.href = `${f.dataset.base}${n}/`; return; }
+      erreur.textContent = f.dataset.introuvable ?? '';
+      erreur.hidden = false;
+    });
+  }
+</script>

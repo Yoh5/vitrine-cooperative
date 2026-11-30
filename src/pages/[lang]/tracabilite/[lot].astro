@@ -1,0 +1,46 @@
+---
+import Site from '../../../layouts/Site.astro';
+import T from '../../../composants/T.astro';
+import { LANGS, url, type Lang } from '../../../i18n';
+import { contenu } from '../../../contenu';
+import { HUILES, LOTS, type Lot } from '../../../donnees';
+import { date, nombre } from '../../../format';
+import { adresseQr, qrSvg } from '../../../lib/qr';
+
+export const getStaticPaths = () => LANGS.flatMap((lang) => LOTS.map((lot) => ({ params: { lang, lot: lot.numero }, props: { lot } })));
+const lang = Astro.params.lang as Lang;
+const { lot } = Astro.props as { lot: Lot };
+const c = contenu[lang];
+const L = c.libelles;
+const h = HUILES.find((x) => x.id === lot.huile)!;
+const nomHuile = c.huiles[h.id].nom;
+const titre = `${lot.numero} · ${nomHuile} · ${c.nom}`;
+const description = `${c.titres.tracabilite} ${lot.numero} : ${nomHuile}, ${lot.parcelle}. ${c.demo}`;
+---
+<Site lang={lang} page={`tracabilite/${lot.numero}`} titre={titre} description={description}>
+  <p class="fil"><a href={url(lang, 'tracabilite')}>{c.titres.tracabilite}</a></p>
+  <h1><bdi>{lot.numero}</bdi></h1>
+  <p class="huile-du-lot"><a href={url(lang, 'huiles') + '#' + h.id}>{nomHuile}</a> — {L.categorie[h.categorie]}</p>
+  <dl class="lot">
+    <div><dt>{L.parcelle}</dt><dd>{lot.parcelle} (<bdi>{nombre(lot.hectares, lang)} {L.hectares}</bdi>)</dd></div>
+    <div><dt>{L.variete}</dt><dd>{lang === 'ar' ? 'البيشولين المغربية' : 'Picholine marocaine'}</dd></div>
+    <div><dt>{L.recolte}</dt><dd>{L.du} <bdi>{date(lot.recolte[0], lang)}</bdi> {L.au} <bdi>{date(lot.recolte[1], lang)}</bdi></dd></div>
+    <div><dt>{L.trituration}</dt><dd><bdi>{date(lot.trituration, lang)}</bdi></dd></div>
+    <div><dt>{L.volumeLot}</dt><dd><bdi>{nombre(lot.litres, lang)} {L.litres}</bdi></dd></div>
+  </dl>
+  <table class="analyses">
+    <tbody>
+      <tr><th scope="row">{L.acidite}</th><td data-acidite><bdi>{nombre(lot.acidite, lang, 2)} %</bdi></td></tr>
+      <tr><th scope="row">{L.peroxydes}</th><td><bdi>{nombre(lot.peroxydes, lang, 1)} meq O₂/kg</bdi></td></tr>
+      <tr><th scope="row"><T t={L.k232} /></th><td><bdi>{nombre(lot.k232, lang, 2)}</bdi></td></tr>
+      <tr><th scope="row"><T t={L.k270} /></th><td><bdi>{nombre(lot.k270, lang, 2)}</bdi></td></tr>
+      <tr><th scope="row">{L.polyphenols}</th><td><bdi>{nombre(lot.polyphenols, lang)} mg/kg</bdi></td></tr>
+    </tbody>
+  </table>
+  <figure class="qr">
+    <Fragment set:html={qrSvg(adresseQr(lot.numero), `QR ${lot.numero}`)} />
+    <figcaption><bdi>{lot.numero}</bdi></figcaption>
+  </figure>
+  <p class="note"><T t={c.pages.qualite.note} /></p>
+  <p><a href={url(lang, 'tracabilite')}>{L.tousLesLots}</a> · <a href={url(lang, 'contact')}>{L.demander}</a></p>
+</Site>
