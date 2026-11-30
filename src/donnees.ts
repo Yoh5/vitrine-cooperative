@@ -63,6 +63,9 @@ export const LOTS: Lot[] = [
 const chiffresOccidentaux = (s: string) => s.replace(/[\u0660-\u0669]/g, (c) => String(c.charCodeAt(0) - 0x0660))
   .replace(/[\u06F0-\u06F9]/g, (c) => String(c.charCodeAt(0) - 0x06F0));
 
+/** Chemin d'un lot : en minuscules, car Netlify sert les adresses en minuscules (les majuscules partent en 301). */
+export const cheminLot = (numero: string) => `tracabilite/${numero.toLowerCase()}`;
+
 export function normaliserLot(saisie: string): string | null {
   const m = chiffresOccidentaux(saisie).trim().toUpperCase().match(/^OL[\s\-/_.]*(\d{4})[\s\-/_.]*(\d{1,2})$/);
   return m ? `OL-${m[1]}-${m[2].padStart(2, '0')}` : null;

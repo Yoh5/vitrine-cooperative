@@ -34,18 +34,18 @@ const TEXTE = { fr: 'Cette adresse n\'existe pas. Pour un lot, saisissez son num
       ))}
     </main>
     <script>
-      import { normaliserLot } from '../donnees';
+      import { cheminLot, normaliserLot } from '../donnees';
       // /xx/tracabilite/<n'importe quoi>/ : si c'est un lot connu mal écrit (« ol-2026-03 »), on y va
       const lots = new Set((document.querySelector('main')?.dataset.lots ?? '').split(' '));
       const m = location.pathname.match(/^\/(fr|ar|en)\/tracabilite\/([^/]+)\/?$/);
       const n = m ? normaliserLot(decodeURIComponent(m[2])) : null;
-      if (m && n && lots.has(n)) location.replace(`/${m[1]}/tracabilite/${n}/`);
+      if (m && n && lots.has(n)) location.replace(`/${m[1]}/${cheminLot(n)}/`);
       for (const f of document.querySelectorAll<HTMLFormElement>('form[data-chercher-lot]')) {
         const erreur = f.querySelector<HTMLElement>('[role=alert]')!;
         f.addEventListener('submit', (e) => {
           e.preventDefault();
           const x = normaliserLot(new FormData(f).get('lot')?.toString() ?? '');
-          if (x && lots.has(x)) { location.href = `${f.dataset.base}${x}/`; return; }
+          if (x && lots.has(x)) { location.href = `${f.dataset.base}${x.toLowerCase()}/`; return; }
           erreur.textContent = f.dataset.introuvable ?? '';
           erreur.hidden = false;
         });

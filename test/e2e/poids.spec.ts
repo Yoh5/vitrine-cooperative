@@ -4,7 +4,7 @@ import { expect, test } from '@playwright/test';
 /** Poids transféré et temps de chargement de chaque page (Edge, serveur local) ; budget : 700 Ko par page. */
 test('poids et chargement des pages (premier chargement, sans cache)', async ({ browser, baseURL }) => {
   const mesures: { page: string; ko: number; requetes: number; chargementMs: number }[] = [];
-  for (const chemin of ['/fr/', '/ar/', '/en/huiles/', '/fr/tracabilite/', '/ar/tracabilite/OL-2026-03/', '/en/qualite/', '/fr/contact/']) {
+  for (const chemin of ['/fr/', '/ar/', '/en/huiles/', '/fr/tracabilite/', '/ar/tracabilite/ol-2026-03/', '/en/qualite/', '/fr/contact/']) {
     const ctx = await browser.newContext({ viewport: { width: 390, height: 844 } });   // navigateur vierge : vrai premier chargement
     const page = await ctx.newPage();
     await page.goto(baseURL + chemin, { waitUntil: 'load' });

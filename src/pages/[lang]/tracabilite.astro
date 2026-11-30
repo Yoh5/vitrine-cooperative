@@ -3,7 +3,7 @@ import Site from '../../layouts/Site.astro';
 import T from '../../composants/T.astro';
 import { LANGS, url, type Lang } from '../../i18n';
 import { contenu } from '../../contenu';
-import { LOTS } from '../../donnees';
+import { LOTS, cheminLot } from '../../donnees';
 import { date, nombre } from '../../format';
 export const getStaticPaths = () => LANGS.map((lang) => ({ params: { lang } }));
 const lang = Astro.params.lang as Lang;
@@ -23,7 +23,7 @@ const L = c.libelles;
   <h2>{L.tousLesLots}</h2>
   <ol class="lots tableau-departs">
     {[...LOTS].sort((a, b) => b.trituration.localeCompare(a.trituration)).map((l) => (
-      <li data-lot={l.numero}><a href={url(lang, `tracabilite/${l.numero}`)}><bdi class="preuve numero">{l.numero}</bdi><span class="ligne-huile">{c.huiles[l.huile].nom}</span><span class="date">{L.trituration} <bdi>{date(l.trituration, lang)}</bdi></span><span class="acid"><bdi>{nombre(l.acidite, lang, 2)} %</bdi></span></a></li>
+      <li data-lot={l.numero}><a href={url(lang, cheminLot(l.numero))}><bdi class="preuve numero">{l.numero}</bdi><span class="ligne-huile">{c.huiles[l.huile].nom}</span><span class="date">{L.trituration} <bdi>{date(l.trituration, lang)}</bdi></span><span class="acid"><bdi>{nombre(l.acidite, lang, 2)} %</bdi></span></a></li>
     ))}
   </ol>
 </Site>
@@ -35,7 +35,7 @@ const L = c.libelles;
     f.addEventListener('submit', (e) => {
       e.preventDefault();
       const n = normaliserLot(new FormData(f).get('lot')?.toString() ?? '');
-      if (n && connus.has(n)) { location.href = `${f.dataset.base}${n}/`; return; }
+      if (n && connus.has(n)) { location.href = `${f.dataset.base}${n.toLowerCase()}/`; return; }
       erreur.textContent = f.dataset.introuvable ?? '';
       erreur.hidden = false;
     });

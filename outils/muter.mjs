@@ -9,7 +9,7 @@ const M = [
   ['page Qualité absente en anglais', 'src/pages/[lang]/qualite.astro', 'LANGS.map((lang) => ({ params: { lang } }))', "LANGS.filter((x) => x !== 'en').map((lang) => ({ params: { lang } }))"],
   ['acidité garantie au-dessus du seuil vierge extra', 'src/donnees.ts', 'acidMax: 0.3, moqLitres: 600', 'acidMax: 0.9, moqLitres: 600'],
   ['un lot rattaché à une huile inexistante', 'src/donnees.ts', "numero: 'OL-2025-01', huile: 'precoce'", "numero: 'OL-2025-01', huile: 'precocee'"],
-  ['QR vers la mauvaise adresse', 'src/lib/qr.ts', '`${SITE}/en/tracabilite/${numero}/`', '`${SITE}/fr/tracabilite/${numero}/`'],
+  ['QR vers la mauvaise adresse', 'src/lib/qr.ts', '`${SITE}/en/${cheminLot(numero)}/`', '`${SITE}/fr/${cheminLot(numero)}/`'],
   ['numéro de lot non complété (« ol-2025-1 »)', 'src/donnees.ts', "${m[2].padStart(2, '0')}", '${m[2]}'],
   ['volume nul accepté', 'src/lib/demande.ts', 'return n > 0 ? n : null;', 'return n >= 0 ? n : null;'],
   ['quantité minimale non vérifiée', 'src/lib/demande.ts', 'else if (v < moq)', 'else if (false && v < moq)'],

@@ -1,11 +1,12 @@
 /** Tests écrits d'après la relecture indépendante du 30/11 : chacun reproduit un défaut AVANT sa correction. */
-import { existsSync, readFileSync } from 'node:fs';
+import { existsSync, readdirSync, readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, expect, it } from 'vitest';
 import { DIST, page } from './lire-dist';
 import { composer, lireVolume } from '../src/lib/demande';
 import { normaliserLot } from '../src/donnees';
 import { bidi } from '../src/format';
+import { adresseQr } from '../src/lib/qr';
 import { LANGS, url } from '../src/i18n';
 
 describe('volume et numéro de lot : saisies réelles', () => {
@@ -64,4 +65,22 @@ describe('référencement et erreurs', () => {
 describe('isolement des nombres : fragilités', () => {
   it('une unité collée à un mot n\'est pas coupée', () => expect(bidi('2 hameaux')).toBe('<bdi>2</bdi> hameaux'));
   it('la ponctuation finale reste hors de l\'isolement', () => expect(bidi('حتى 20.')).toBe('حتى <bdi>20</bdi>.'));
+});
+
+describe('adresses en minuscules (Netlify sert les chemins en minuscules : une majuscule part en redirection 301)', () => {
+  it('aucune adresse de page (lien interne, canonique, hreflang ni entrée du plan du site ) ne contient de majuscule ; les fichiers, servis tels quels, ne sont pas concernés', () => {
+    const fautifs: string[] = [];
+    const parcourir = (d: string) => { for (const e of readdirSync(d, { withFileTypes: true })) {
+      const p = join(d, e.name);
+      if (e.isDirectory()) parcourir(p);
+      else if (e.name.endsWith('.html') || e.name.endsWith('.xml'))
+        for (const m of readFileSync(p, 'utf-8').matchAll(/(?:href="|<loc>)(?:https:\/\/cooperative-demo\.netlify\.app)?(\/[^"<?#]*)/g))
+          if (m[1].endsWith("/") && m[1] !== m[1].toLowerCase()) fautifs.push(`${p}: ${m[1]}`);
+    } };
+    parcourir(DIST);
+    expect(fautifs).toEqual([]);
+  });
+  it('le QR mène directement à l\'adresse servie, sans redirection', () => {
+    expect(adresseQr('OL-2026-03')).toBe('https://cooperative-demo.netlify.app/en/tracabilite/ol-2026-03/');
+  });
 });

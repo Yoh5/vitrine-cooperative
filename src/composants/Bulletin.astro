@@ -1,7 +1,7 @@
 ---
 /** Le bulletin d'analyse d'un lot : chaque valeur à côté de son seuil, la jauge dit la marge. Seule couleur vive : la preuve. */
 import { contenu } from '../contenu';
-import { HUILES, type Lot } from '../donnees';
+import { HUILES, cheminLot, type Lot } from '../donnees';
 import { date, nombre } from '../format';
 import { url, type Lang } from '../i18n';
 import { adresseQr, qrSvg } from '../lib/qr';
@@ -44,6 +44,6 @@ const Titre = titre;
     <figure class="qr"><Fragment set:html={qrSvg(adresseQr(lot.numero), `QR ${lot.numero}`)} /></figure>
     <p class="tampon" aria-hidden="true">{L.tampon}<br /><bdi>{lot.numero}</bdi></p>
     <p class="note"><T t={c.pages.qualite.note} /></p>
-    {lien && <p><a href={url(lang, `tracabilite/${lot.numero}`)}>{L.voirLot}</a></p>}
+    {lien && <p><a href={url(lang, cheminLot(lot.numero))}>{L.voirLot}</a></p>}
   </footer>
 </article>

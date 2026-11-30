@@ -3,11 +3,11 @@ import Site from '../../../layouts/Site.astro';
 import T from '../../../composants/T.astro';
 import { LANGS, VARIETE, url, type Lang } from '../../../i18n';
 import { contenu } from '../../../contenu';
-import { HUILES, LOTS, type Lot } from '../../../donnees';
+import { HUILES, LOTS, cheminLot, type Lot } from '../../../donnees';
 import { date, nombre } from '../../../format';
 import Bulletin from '../../../composants/Bulletin.astro';
 
-export const getStaticPaths = () => LANGS.flatMap((lang) => LOTS.map((lot) => ({ params: { lang, lot: lot.numero }, props: { lot } })));
+export const getStaticPaths = () => LANGS.flatMap((lang) => LOTS.map((lot) => ({ params: { lang, lot: lot.numero.toLowerCase() }, props: { lot } })));
 const lang = Astro.params.lang as Lang;
 const { lot } = Astro.props as { lot: Lot };
 const c = contenu[lang];
@@ -17,7 +17,7 @@ const nomHuile = c.huiles[h.id].nom;
 const titre = `${lot.numero} · ${nomHuile} · ${c.nom}`;
 const description = `${c.titres.tracabilite} ${lot.numero} : ${nomHuile}, ${c.parcelles[lot.parcelle]}. ${c.demo}`;
 ---
-<Site lang={lang} page={`tracabilite/${lot.numero}`} titre={titre} description={description}>
+<Site lang={lang} page={cheminLot(lot.numero)} titre={titre} description={description}>
   <p class="fil"><a href={url(lang, 'tracabilite')}>{c.titres.tracabilite}</a></p>
   <h1><bdi>{lot.numero}</bdi></h1>
   <p class="huile-du-lot"><a href={url(lang, 'huiles') + '#' + h.id}>{nomHuile}</a> — {L.categorie[h.categorie]}</p>

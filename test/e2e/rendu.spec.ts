@@ -1,7 +1,7 @@
 import { expect, test } from '@playwright/test';
 
 const LANGS = ['fr', 'ar', 'en'];
-const PAGES = ['', 'cooperative/', 'huiles/', 'tracabilite/', 'tracabilite/OL-2026-03/', 'qualite/', 'export/', 'contact/', 'credits/'];
+const PAGES = ['', 'cooperative/', 'huiles/', 'tracabilite/', 'tracabilite/ol-2026-03/', 'qualite/', 'export/', 'contact/', 'credits/'];
 
 for (const largeur of [320, 390, 1440]) {
   test(`${largeur} px : aucune page ne déborde, aucune requête hors du site`, async ({ page, baseURL }) => {

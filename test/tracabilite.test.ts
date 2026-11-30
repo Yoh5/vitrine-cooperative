@@ -2,7 +2,7 @@ import { describe, expect, it } from 'vitest';
 import jsQR from 'jsqr';
 import { existe, page } from './lire-dist';
 import { LANGS, url } from '../src/i18n';
-import { LOTS } from '../src/donnees';
+import { LOTS, cheminLot } from '../src/donnees';
 import { adresseQr, qrMatrice } from '../src/lib/qr';
 import { contenu } from '../src/contenu';
 
@@ -21,7 +21,7 @@ function decoder(m: boolean[][]): string | null {
 describe('une page par lot et par langue', () => {
   for (const l of LANGS) for (const lot of LOTS) {
     it(`${l} ${lot.numero}`, () => {
-      const chemin = url(l, `tracabilite/${lot.numero}`);
+      const chemin = url(l, cheminLot(lot.numero));
       expect(existe(chemin)).toBe(true);
       const d = page(chemin);
       const t = d.querySelector('main')!.text;
@@ -33,7 +33,7 @@ describe('une page par lot et par langue', () => {
       expect(d.querySelector('[data-acidite]')!.text).toMatch(/\d/);
       expect(d.querySelector('svg[data-qr]')).not.toBeNull();
       // la langue reste sur le même lot
-      for (const a of LANGS.filter((x) => x !== l)) expect(d.querySelector(`a[hreflang=${a}]`)!.getAttribute('href')).toBe(url(a, `tracabilite/${lot.numero}`));
+      for (const a of LANGS.filter((x) => x !== l)) expect(d.querySelector(`a[hreflang=${a}]`)!.getAttribute('href')).toBe(url(a, cheminLot(lot.numero)));
     });
   }
 });
@@ -41,7 +41,7 @@ describe('une page par lot et par langue', () => {
 describe('QR codes', () => {
   for (const lot of LOTS) {
     it(`${lot.numero} : le QR décodé donne exactement l'adresse du lot`, () => {
-      expect(decoder(qrMatrice(adresseQr(lot.numero)))).toBe(`https://cooperative-demo.netlify.app/en/tracabilite/${lot.numero}/`);
+      expect(decoder(qrMatrice(adresseQr(lot.numero)))).toBe(`https://cooperative-demo.netlify.app/en/tracabilite/${lot.numero.toLowerCase()}/`);
     });
   }
 });

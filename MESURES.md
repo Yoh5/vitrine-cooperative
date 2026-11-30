@@ -1,6 +1,6 @@
 # Mesures — Coopérative Tazemmourt (démonstration, 30/11/2026)
 
-Tout se relance : `npm run verifier` (types + 136 tests, le site est reconstruit avant), `npx playwright test`
+Tout se relance : `npm run verifier` (types + 138 tests, le site est reconstruit avant), `npx playwright test`
 (9 parcours dans Edge, aucun navigateur téléchargé), `node outils/muter.mjs` (mutations).
 
 ## 1. Le site multilingue
@@ -78,6 +78,9 @@ conditionnements non filtrée par huile, recherche de lot sans JavaScript, page 
 - Noms de parcelles restés en français sur les pages arabes et anglaises ; puis une conversion arrêtée à mi-chemin
   (identifiants bruts affichés) — attrapée en relisant, puis par la vérification des types ajoutée ensuite.
 - Nombres non isolés : l'étiquette « 232 nanomètres », les conditionnements de la liste déroulante, les crédits photo.
+- **En ligne seulement :** Netlify sert les adresses de page en minuscules ; `/OL-2026-03/` partait en redirection 301,
+  donc canoniques, hreflang et plan du site pointaient vers une adresse redirigée. Adresses de lot passées en minuscules,
+  et un test refuse désormais toute majuscule dans une adresse de page.
 - À 320 px, les tableaux de mesures débordaient ; sur téléphone, le tableau des lots héritait du style des cartes.
 
 ## 7. Limites

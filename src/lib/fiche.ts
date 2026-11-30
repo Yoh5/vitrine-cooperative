@@ -4,7 +4,7 @@
  */
 import { PDFDocument, StandardFonts, rgb, type PDFFont, type PDFPage } from 'pdf-lib';
 import { contenu } from '../contenu';
-import { COOPERATIVE, LOTS, type Huile } from '../donnees';
+import { COOPERATIVE, LOTS, cheminLot, type Huile } from '../donnees';
 import { nombre } from '../format';
 import { VARIETE } from '../i18n';
 
@@ -68,7 +68,7 @@ export async function ficheTechnique(h: Huile, l: 'fr' | 'en'): Promise<Uint8Arr
     ligne(L.k232, n(dernier.k232, 2));
     ligne(L.k270, n(dernier.k270, 2));
     ligne(L.polyphenols, `${n(dernier.polyphenols)} mg/kg`);
-    ecrire(`https://cooperative-demo.netlify.app/${l}/tracabilite/${dernier.numero}/`, 9, f, GRIS);
+    ecrire(`https://cooperative-demo.netlify.app/${l}/${cheminLot(dernier.numero)}/`, 9, f, GRIS);
   }
   y -= 10;
   ecrire(l === 'en' ? 'Storage: away from light and heat, between 15 and 20 °C.' : 'Conservation : à l\'abri de la lumière et de la chaleur, entre 15 et 20 °C.', 10, f, GRIS);

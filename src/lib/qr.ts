@@ -1,8 +1,9 @@
 import QRCode from 'qrcode';
+import { cheminLot } from '../donnees';
 
 const SITE = 'https://cooperative-demo.netlify.app';
 /** Le QR d'un lot mène à sa page anglaise (langue de l'export) ; le visiteur change de langue sur place. */
-export const adresseQr = (numero: string) => `${SITE}/en/tracabilite/${numero}/`;
+export const adresseQr = (numero: string) => `${SITE}/en/${cheminLot(numero)}/`;
 
 export function qrMatrice(texte: string): boolean[][] {
   const { modules } = QRCode.create(texte, { errorCorrectionLevel: 'M' });
