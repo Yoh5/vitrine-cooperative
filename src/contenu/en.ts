@@ -34,6 +34,13 @@ export const en: Contenu = {
     tousLesLots: 'All lots', du: 'from', au: 'to',
     membres: 'members', tonnes: 'tonnes a year', temperature: 'milled below',
   },
+  formulaire: {
+    etapes: ['The product', 'Your needs', 'Your details'],
+    champs: { huile: 'Oil', conditionnement: 'Packaging', volumeLitres: 'Quantity (litres)', pays: 'Delivery country', societe: 'Company', nom: 'Name', email: 'E-mail', message: 'Message' },
+    suivant: 'Next', precedent: 'Back', envoyerCourriel: 'Send by e-mail', envoyerWhatsapp: 'Send by WhatsApp',
+    objet: 'Quotation request', introCorps: 'Hello, here is my quotation request:',
+    erreurs: { volume: 'Enter a whole number of litres (for example 1,200).', moq: 'Minimum order for this oil: {moq} L.', email: 'Enter a valid e-mail address.', requis: 'This field is required.' },
+  },
   pages: {
     accueil: {
       accroche: 'Olive oil from the Saïss, proven lot by lot.',

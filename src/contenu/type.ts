@@ -21,6 +21,12 @@ export type Contenu = {
     lotIntrouvable: string; tousLesLots: string; du: string; au: string;
     membres: string; tonnes: string; temperature: string;
   };
+  formulaire: {
+    etapes: [string, string, string];
+    champs: { huile: string; conditionnement: string; volumeLitres: string; pays: string; societe: string; nom: string; email: string; message: string };
+    suivant: string; precedent: string; envoyerCourriel: string; envoyerWhatsapp: string; objet: string; introCorps: string;
+    erreurs: { volume: string; moq: string; email: string; requis: string };
+  };
   pages: {
     accueil: { accroche: string; intro: string; arguments: Bloc[]; appel: string };
     cooperative: { intro: string; sections: Bloc[] };

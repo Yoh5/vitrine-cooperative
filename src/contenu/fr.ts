@@ -34,6 +34,13 @@ export const fr: Contenu = {
     tousLesLots: 'Tous les lots', du: 'du', au: 'au',
     membres: 'membres', tonnes: 'tonnes par an', temperature: 'trituration à moins de',
   },
+  formulaire: {
+    etapes: ['Le produit', 'Votre besoin', 'Vos coordonnées'],
+    champs: { huile: 'Huile', conditionnement: 'Conditionnement', volumeLitres: 'Volume (litres)', pays: 'Pays de livraison', societe: 'Société', nom: 'Nom', email: 'Courriel', message: 'Message' },
+    suivant: 'Suivant', precedent: 'Précédent', envoyerCourriel: 'Envoyer par courriel', envoyerWhatsapp: 'Envoyer par WhatsApp',
+    objet: 'Demande de cotation', introCorps: 'Bonjour, voici ma demande de cotation :',
+    erreurs: { volume: 'Indiquez un nombre entier de litres (par exemple 1 200).', moq: 'Quantité minimale pour cette huile : {moq} L.', email: 'Indiquez une adresse de courriel valide.', requis: 'Ce champ est nécessaire.' },
+  },
   pages: {
     accueil: {
       accroche: 'L\'huile d\'olive du Saïss, prouvée lot par lot.',

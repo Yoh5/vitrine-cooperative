@@ -35,6 +35,13 @@ export const ar: Contenu = {
     tousLesLots: 'جميع الدفعات', du: 'من', au: 'إلى',
     membres: 'عضواً', tonnes: 'طناً في السنة', temperature: 'العصر تحت',
   },
+  formulaire: {
+    etapes: ['المنتج', 'حاجتكم', 'معلومات الاتصال'],
+    champs: { huile: 'الزيت', conditionnement: 'التعبئة', volumeLitres: 'الكمية (باللتر)', pays: 'بلد التسليم', societe: 'الشركة', nom: 'الاسم', email: 'البريد الإلكتروني', message: 'الرسالة' },
+    suivant: 'التالي', precedent: 'السابق', envoyerCourriel: 'الإرسال بالبريد الإلكتروني', envoyerWhatsapp: 'الإرسال عبر واتساب',
+    objet: 'طلب عرض سعر', introCorps: 'مرحباً، هذا طلبي لعرض سعر:',
+    erreurs: { volume: 'أدخل عدداً صحيحاً من اللترات.', moq: 'الحد الأدنى للطلب لهذا الزيت: {moq} لتر.', email: 'أدخل عنوان بريد إلكتروني صحيحاً.', requis: 'هذا الحقل مطلوب.' },
+  },
   pages: {
     accueil: {
       accroche: 'زيت زيتون سايس، مُثبَت دفعةً دفعة.',

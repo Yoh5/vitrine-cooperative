@@ -1,0 +1,102 @@
+---
+/** Demande de cotation en 3 étapes. Sans JavaScript : un seul formulaire qui ouvre le courriel (action mailto). */
+import { contenu } from '../contenu';
+import { COOPERATIVE, HUILES } from '../donnees';
+import { nombre } from '../format';
+import type { Lang } from '../i18n';
+interface Props { lang: Lang }
+const { lang } = Astro.props;
+const c = contenu[lang];
+const F = c.formulaire;
+const L = c.libelles;
+const conditionnements = HUILES.flatMap((h) => h.conditionnements.map((k) => `${L.conditionnement[k.type]} ⁨${nombre(k.litres, lang)} L⁩`))
+  .filter((x, i, t) => t.indexOf(x) === i);
+---
+<form class="demande" data-demande data-lang={lang} action={`mailto:${COOPERATIVE.courriel}`} method="post" enctype="text/plain" novalidate>
+  <ol class="etapes" aria-hidden="true">{F.etapes.map((e, i) => <li data-indicateur={i}>{e}</li>)}</ol>
+  <fieldset data-etape="0">
+    <legend>{F.etapes[0]}</legend>
+    <label>{F.champs.huile}
+      <select name="huile">{HUILES.map((h) => <option value={h.id}>{c.huiles[h.id].nom}</option>)}</select></label>
+    <label>{F.champs.conditionnement}
+      <select name="conditionnement">{conditionnements.map((x) => <option>{x}</option>)}</select></label>
+  </fieldset>
+  <fieldset data-etape="1">
+    <legend>{F.etapes[1]}</legend>
+    <label>{F.champs.volumeLitres}<input name="volumeLitres" inputmode="numeric" dir="ltr" autocomplete="off" /></label>
+    <p class="erreur" data-erreur="volumeLitres" role="alert"></p>
+    <label>{F.champs.pays}<input name="pays" autocomplete="country-name" /></label>
+    <p class="erreur" data-erreur="pays" role="alert"></p>
+  </fieldset>
+  <fieldset data-etape="2">
+    <legend>{F.etapes[2]}</legend>
+    <label>{F.champs.societe}<input name="societe" autocomplete="organization" /></label>
+    <p class="erreur" data-erreur="societe" role="alert"></p>
+    <label>{F.champs.nom}<input name="nom" autocomplete="name" /></label>
+    <p class="erreur" data-erreur="nom" role="alert"></p>
+    <label>{F.champs.email}<input name="email" type="email" dir="ltr" autocomplete="email" /></label>
+    <p class="erreur" data-erreur="email" role="alert"></p>
+    <label>{F.champs.message}<textarea name="message" rows="4"></textarea></label>
+  </fieldset>
+  <div class="navigation-etapes">
+    <button type="button" data-precedent>{F.precedent}</button>
+    <button type="button" data-suivant>{F.suivant}</button>
+    <a class="envoyer" data-courriel href="#" role="button" aria-disabled="true">{F.envoyerCourriel}</a>
+    <a class="envoyer" data-whatsapp href="#" role="button" aria-disabled="true" target="_blank" rel="noopener">{F.envoyerWhatsapp}</a>
+  </div>
+</form>
+<script>
+  import { composer, valider, type Saisie } from '../lib/demande';
+  import type { Lang } from '../i18n';
+
+  const CHAMPS_PAR_ETAPE: (keyof Saisie)[][] = [[], ['volumeLitres', 'pays'], ['societe', 'nom', 'email']];
+  for (const f of document.querySelectorAll<HTMLFormElement>('form[data-demande]')) {
+    const lang = f.dataset.lang as Lang;
+    const etapes = [...f.querySelectorAll<HTMLFieldSetElement>('[data-etape]')];
+    const prec = f.querySelector<HTMLButtonElement>('[data-precedent]')!;
+    const suiv = f.querySelector<HTMLButtonElement>('[data-suivant]')!;
+    const envois = [...f.querySelectorAll<HTMLAnchorElement>('a.envoyer')];
+    let i = 0;
+    const saisie = () => Object.fromEntries(new FormData(f)) as unknown as Saisie;
+
+    /** Montre les erreurs des étapes déjà vues ; `toutes` : même pour les champs pas encore touchés. */
+    const montrerErreurs = (n: number, toutes = false): boolean => {
+      const err = valider(saisie(), lang);
+      let ok = true;
+      for (const k of CHAMPS_PAR_ETAPE.slice(0, n + 1).flat()) {
+        const p = f.querySelector<HTMLElement>(`[data-erreur="${k}"]`)!;
+        const champ = f.querySelector<HTMLInputElement>(`[name="${k}"]`)!;
+        p.textContent = (toutes || champ.dataset.touche === '1') && err[k] ? err[k] : '';
+        champ.setAttribute('aria-invalid', err[k] ? 'true' : 'false');
+        if (err[k]) ok = false;
+      }
+      return ok;
+    };
+    const afficher = () => {
+      etapes.forEach((e, n) => { e.hidden = n !== i; });
+      f.querySelectorAll('[data-indicateur]').forEach((li, n) => li.toggleAttribute('data-courante', n === i));
+      prec.hidden = i === 0;
+      suiv.hidden = i === etapes.length - 1;
+      const pret = i === etapes.length - 1 && Object.keys(valider(saisie(), lang)).length === 0;
+      const m = composer(saisie(), lang);
+      for (const a of envois) {
+        a.hidden = i !== etapes.length - 1;
+        a.setAttribute('aria-disabled', String(!pret));
+        a.href = pret ? (a.dataset.courriel !== undefined ? m.mailto : m.whatsapp) : '#';
+      }
+    };
+    f.addEventListener('input', (e) => { (e.target as HTMLElement).dataset.touche = '1'; montrerErreurs(i); afficher(); });
+    f.addEventListener('submit', (e) => e.preventDefault());
+    for (const a of envois) a.addEventListener('click', (e) => {
+      if (a.getAttribute('aria-disabled') === 'true') { e.preventDefault(); montrerErreurs(i, true); }
+    });
+    suiv.addEventListener('click', () => {
+      if (!montrerErreurs(i, true)) return;
+      i++;
+      afficher();
+      etapes[i].querySelector<HTMLElement>('input,select,textarea')?.focus();
+    });
+    prec.addEventListener('click', () => { i--; afficher(); });
+    afficher();
+  }
+</script>

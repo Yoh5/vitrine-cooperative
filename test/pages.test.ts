@@ -51,7 +51,9 @@ describe('contenu métier', () => {
 describe('arabe : chaque nombre est isolé pour ne pas s\'inverser', () => {
   for (const chemin of toutesLesPages().filter((c) => c.startsWith('/ar/'))) {
     it(chemin, () => {
-      const nus = textes(page(chemin).querySelector('body')!).filter((n) => /[0-9]/.test(n.text) && !isole(n)).map((n) => n.text.trim());
+      // isolé par une balise <bdi> / dir=ltr, ou (dans une liste déroulante, où les balises sont interdites) par FSI…PDI
+      const isoleUnicode = (s: string) => !/[0-9]/.test(s.replace(/⁨[^⁩]*⁩/g, ''));
+      const nus = textes(page(chemin).querySelector('body')!).filter((n) => /[0-9]/.test(n.text) && !isole(n) && !isoleUnicode(n.text)).map((n) => n.text.trim());
       expect(nus).toEqual([]);
     });
   }
