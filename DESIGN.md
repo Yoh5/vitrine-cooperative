@@ -85,7 +85,7 @@ tons, dans l'encre du document. Trois langues de même rang ; l'arabe se compose
 - **Encre** (#1C2016) : texte, cadres du bulletin, boutons. 16,6:1 sur la feuille, 15,0:1 sur le papier.
 - **Gris** (#555B4C) : texte secondaire, libellés. 7,0:1 sur la feuille, 6,4:1 sur le papier.
 - **Papier** (#F3F4EE) : sol de la page. **Feuille** (#FFFFFF) : bulletins, cartes, formulaires.
-- **Filet** (#C9CCBD) : séparateurs. **Pâle** (#ECEFD8) : fond des photos deux tons et piste des jauges.
+- **Filet** (#C9CCBD) : séparateurs. **Pâle** (#ECEFD8) : fond des photos pendant leur chargement et piste des jauges.
 - **Erreur** (#9B1C12) : messages d'erreur du formulaire. 8,2:1.
 
 ### Named Rules
@@ -123,7 +123,7 @@ le seul élément incliné (-6°, +6° en arabe).
 - **Bulletin d'analyse** : en-tête (type, lot, huile, trituration, parcelle), tableau valeur | jauge | seuil, pied avec QR,
   tampon et mention de démonstration.
 - **Tableau des lots** : comme un tableau de départs, du plus récent au plus ancien : lot, huile, trituration, acidité.
-- **Photo deux tons** : niveaux de gris multipliés sur le pâle ; légende avec auteur et licence, détail sur la page Crédits.
+- **Photo** : en couleur (le produit est un aliment : le vert des olives dit la fraîcheur), saturation un peu baissée pour que les quatre photographes partagent un ton ; légende avec auteur et licence, détail sur la page Crédits.
 - **Formulaire de cotation** : trois étapes, indicateur souligné de vert, boutons d'encre, envoi désactivé tant qu'une erreur reste.
 
 ## Do's and Don'ts
