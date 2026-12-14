@@ -1,0 +1,10 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 584 170" width="584" height="170" role="img" aria-label="vitrine-cooperative">
+  <title>vitrine-cooperative</title>
+  <circle cx="85" cy="85" r="78" fill="none" stroke="#4d7c0f" stroke-width="5"/>
+  <circle cx="85" cy="85" r="68" fill="none" stroke="#1f2328" stroke-width="2" stroke-dasharray="2 7" stroke-linecap="round"/>
+  <g transform="translate(32.2 26.9) scale(0.66)"><path d="M60 150 C14 136 14 64 80 34 C92 92 92 132 60 150 z" fill="#4d7c0f"/><path d="M60 150 C62 116 70 82 80 46" fill="none" stroke="#ffffff" stroke-width="5" stroke-linecap="round"/>
+  <rect x="94" y="96" width="54" height="54" rx="6" fill="#1f2328"/><rect x="102" y="104" width="14" height="14" fill="#ffffff"/><rect x="126" y="104" width="14" height="14" fill="#ffffff"/>
+  <rect x="102" y="128" width="14" height="14" fill="#ffffff"/><rect x="128" y="130" width="6" height="6" fill="#ffffff"/></g>
+  <text x="196.0" y="94.0" font-family="'Segoe UI', 'Helvetica Neue', Helvetica, Arial, sans-serif" font-size="58" font-weight="800" fill="#1f2328" textLength="364.2" lengthAdjust="spacingAndGlyphs">Tazemmourt</text>
+  <text x="198.0" y="134.0" font-family="Georgia, 'Times New Roman', serif" font-size="28" font-weight="400" fill="#4d7c0f" font-style="italic" textLength="152.7" lengthAdjust="spacingAndGlyphs">Coopérative</text>
+</svg>

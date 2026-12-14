@@ -1,4 +1,22 @@
-# Coopérative Tazemmourt — site d'entreprise en trois langues (démonstration)
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/logo-dark.svg">
+    <img alt="vitrine-cooperative" src="docs/logo-light.svg" width="520">
+  </picture>
+</p>
+
+<p align="center"><b>Site d'entreprise FR/AR/EN pour acheteurs pros : traçabilité par lot (QR), cotation, fiches PDF.</b></p>
+
+<p align="center">
+  <a href="https://cooperative-demo.netlify.app"><img alt="démo: en ligne" src="https://img.shields.io/badge/d%C3%A9mo-en%20ligne-4d7c0f?style=for-the-badge&labelColor=1f2328"></a>
+  <img alt="langues: FR · AR · EN" src="https://img.shields.io/badge/langues-FR%20%C2%B7%20AR%20%C2%B7%20EN-3a4048?style=for-the-badge&labelColor=1f2328">
+</p>
+
+<p align="center">
+  <a href="#résultats-détail-et-commandes-dans-mesuresmd">Résultats</a> •
+  <a href="#limites">Limites</a> •
+  <a href="#lancer">Lancer</a>
+</p>
 
 Le site d'une coopérative oléicole **fictive** de la région de Meknès qui vend son huile d'olive à l'export. Il s'adresse
 aux **acheteurs professionnels étrangers** (importateurs, distributeurs, épiceries fines), en **français, arabe et anglais**.
